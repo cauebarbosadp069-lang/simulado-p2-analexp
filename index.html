@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado P2 Analítica Farmacêutica Experimental</title>
+<meta name="claude:search" content="Simulado interativo de múltipla escolha para a segunda prova de química analítica experimental: permanganometria, métodos de Mohr e Volhard, complexometria com EDTA e padronizações. O aluno marca as respostas, corrige, vê a nota e os tipos a revisar, e consulta resoluções comentadas por tipo de questão. Página clara com versões A, B e C e uma prova antiga.">
+<style>
+/* Material: apostila em papel (Palatino, fundo branco).
+   Paleta dos Blocos 2.0 (skill estudo-para-prova), um papel por cor:
+   preto = título principal; azul = disciplina e títulos de tipo; laranja = botões de banco; verde = linha de apoio, interface e certo;
+   azul-aço = resolução; vermelho-tijolo = errado.
+   Painel de nota: abaixo de 4 vermelho, 4 a 5,9 laranja, 6 a 7,9 verde, 8 a 10 roxo.
+   Quatro tamanhos de texto: 13, 16, 19, 28. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--main:#2F6B4F;--maindark:#143D2A;--mainbg:#E8F2EC;--steel:#5F7FA3;--steelbg:#F4F6F9;--orange:#B5600F;--orangebg:#FBF0E5;--ink:#1d1d1d;--mute:#5a5955;--rule:#d6d9de;--ok:#2F6B4F;--okbg:#E8F2EC;--bad:#712B13;--badbg:#F9E4DC;--red:#B3261E;--purple:#3C3489;--blue:#24497A;--s:13px;--m:16px;--l:19px;--xl:28px}
+html,body{background:#fff;color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:var(--m)/1.55 "Palatino Linotype","Book Antiqua",Palatino,serif;padding-bottom:130px;overflow-x:clip}
+html{scroll-padding-top:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+[hidden]{display:none!important}
+.mj .tex{visibility:hidden} /* evita mostrar o LaTeX cru enquanto o lote não é composto */
+.wrap{padding:0 10%}
+header{padding-top:20px;border-bottom:1px solid var(--main);padding-bottom:12px}
+.disc{color:var(--blue);font-weight:bold}
+h1{margin:0;font-size:var(--xl);line-height:1.2;color:var(--ink)}
+.sub{font-size:var(--s);font-weight:bold;color:var(--main);margin:2px 0 12px}
+/* topo: banco na primeira linha, à direita; embaixo "Filtros" preso à esquerda e as versões à direita.
+   Os botões encolhem com a tela até 11 px de fonte; abaixo de 660 px de largura passam a quebrar. */
+.ctrls{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.btn,.seg button{min-height:44px;padding:0 14px;border:1.4px solid var(--maindark);border-radius:8px;background:#fff;color:var(--main);font-weight:bold}
+.seg button[aria-pressed=true],.btn.go{background:var(--main);color:#fff}
+.ctrls button{white-space:nowrap;font-size:clamp(11px,1.6vw,16px);padding:0 clamp(5px,1.2vw,14px);min-height:clamp(34px,5vw,44px)}
+.ctrls .seg{flex-wrap:nowrap;justify-content:flex-end;gap:clamp(3px,.7vw,6px)}
+#tipos{grid-area:2/1;justify-self:start}
+#bancos{grid-area:1/1/2/3}
+#bancos button{border-color:var(--orange);color:var(--orange)}
+#bancos button[aria-pressed=true]{background:var(--orange);color:#fff}
+#grupos{grid-area:2/2}
+@media(max-width:660px){.ctrls .seg{flex-wrap:wrap}}
+#panel{margin-top:12px;border-top:1px dashed var(--rule);padding-top:8px}
+/* tipos em colunas, preenchidas de cima para baixo: no mínimo 2, no máximo 8 itens por coluna */
+.list{display:grid;grid-auto-flow:column;grid-template-columns:repeat(var(--c),minmax(0,1fr));grid-template-rows:repeat(var(--r),auto);column-gap:20px;margin-top:6px}
+@media(max-width:700px){.list{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r2),auto)}}
+@media(max-width:480px){.list{display:block}}
+.row{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--rule);font-size:var(--s);line-height:1.3}
+.row:hover{background:var(--mainbg)}
+.row label{display:flex;align-items:center;justify-content:center;width:32px;min-height:36px;align-self:stretch;flex:none;cursor:pointer}
+.row input{width:16px;height:16px;accent-color:var(--main)}
+.row a{flex:1;color:var(--ink);text-decoration:none;padding:8px 0;user-select:none;touch-action:manipulation}
+.row span{font-size:var(--s);color:var(--mute);white-space:nowrap}
+.hint{font-size:var(--s);color:var(--mute);margin:0}
+/* dicas ao usuário: com mouse, aparecem quando ele fica parado sobre a opção; em tela de toque o texto fica visível */
+.touch{display:none}
+@media(hover:none){.touch{display:revert}}
+#tip{position:fixed;max-width:min(300px,80vw);padding:6px 10px;border-radius:6px;background:var(--ink);color:#fff;font-size:var(--s);line-height:1.4;z-index:10;pointer-events:none}
+#result{--nota:var(--red);--notabg:#FBE9E9;margin-top:20px;border:1.4px solid var(--nota);border-radius:8px;overflow:hidden;background:var(--notabg)}
+#result[data-faixa=media]{--nota:var(--orange);--notabg:var(--orangebg)}
+#result[data-faixa=boa]{--nota:var(--ok);--notabg:var(--okbg)}
+#result[data-faixa=otima]{--nota:var(--purple);--notabg:#EEEDF8;border:3px solid var(--ink)}
+#result h2{margin:0;background:var(--nota);color:#fff;font-size:var(--l);padding:6px 16px}
+#result .in{padding:10px 16px}
+#result .btn{border-color:var(--nota);color:var(--nota)}
+#result .btn.go{background:var(--nota);color:#fff}
+.weak{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--rule)}
+.tipo{padding-top:26px}
+.tipo h2{font-size:var(--l);color:var(--blue);margin:0;border-bottom:1px solid var(--blue);padding-bottom:2px}
+.q{padding:14px 0 18px;border-bottom:1px solid var(--rule);content-visibility:auto;contain-intrinsic-size:auto 220px} /* fora da tela não calcula layout */
+.q .n{font-size:var(--l);margin-right:6px}
+.st{overflow-wrap:break-word;overflow-x:auto;overflow-y:hidden}
+/* fórmula larga rola dentro da própria caixa, sem alargar a página no celular */
+.op{max-width:100%}
+.op>span:not(.mark){overflow-x:auto;overflow-y:hidden}
+.st>svg{max-width:100%;height:auto}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.6em 0!important}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ops.col{flex-direction:column;align-items:flex-start}
+.op{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 10px;border:1.4px solid var(--rule);border-radius:9px;background:#fff;text-align:left}
+.op:hover:not(:disabled){border-color:var(--maindark)}
+.op:disabled{cursor:default;color:var(--ink)}
+.op i{font-style:normal;font-weight:bold}
+.op.sel{background:var(--mainbg);border-color:var(--maindark);box-shadow:inset 0 0 0 1px var(--maindark)}
+.op.key{background:var(--okbg);border-color:var(--maindark);box-shadow:inset 0 0 0 1px var(--maindark)}
+.op.wrong{background:var(--badbg);border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.mark{font-size:var(--s);font-weight:bold}
+.val{margin-top:10px;border-left:3px solid var(--steel);background:var(--steelbg);padding:6px 12px}
+.reveal{background:none;border:0;color:var(--main);text-decoration:underline;min-height:44px;padding:0;font-size:var(--s)}
+.float{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:80%;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:5;pointer-events:none}
+.float>*{pointer-events:auto}
+.prog{width:100%;height:14px;border-radius:7px;background:#fff;border:1px solid var(--rule);box-shadow:0 3px 12px rgba(0,0,0,.18);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--red);border-radius:7px;transition:width .3s ease,background-color .3s ease}
+.prog[data-faixa=media] i{background:var(--orange)}
+.prog[data-faixa=boa] i{background:var(--ok)}
+.prog[data-faixa=otima] i{background:var(--purple)}
+.float .btn{box-shadow:0 3px 12px rgba(0,0,0,.18);border-radius:999px}
+#grade{min-height:36px;padding:0 28px;background:var(--purple);border-color:var(--purple);color:#fff;font-size:var(--m)}
+.btn:disabled{opacity:.45;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding-top:24px}
+/* cópia menor no topo, para limpar e desfazer sem rolar até o fim */
+.tools.mini{justify-content:flex-end;gap:6px;padding-top:10px}
+.mini .btn{min-height:28px;padding:0 9px;border-radius:6px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+/* aba Resoluções: componentes e cores dos blocos 2.0 (skill estudo-para-prova) */
+.rbox{border:1.4px solid var(--steel);border-radius:8px;overflow:hidden;margin:14px 0 8px;content-visibility:auto;contain-intrinsic-size:auto 900px}
+.rbox>.hd{background:var(--steel);color:#fff;font-weight:bold;font-size:var(--s);padding:5px 16px}
+.rbox>.bd{padding:6px 16px 14px}
+.rbox .enun{border-left:3px solid var(--steel);background:var(--steelbg);padding:6px 12px;margin:6px 0 12px;overflow-x:auto;overflow-y:hidden}
+.rbox .enun p{margin:4px 0}
+.rbox .lbl,.plbl{font-size:var(--s);font-weight:bold;letter-spacing:.4px;color:var(--steel);margin:6px 0}
+.alts{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:8px;align-items:center}
+.alts.col{flex-direction:column;align-items:flex-start}
+.dk{background-color:#161616;background-image:radial-gradient(circle,rgba(255,255,255,.15) 1px,transparent 1.4px);background-size:16px 16px;color:#ececec;border-radius:10px;padding:14px 16px;text-align:center;font-family:"Segoe UI",system-ui,sans-serif}
+.dk .plbl{color:#b4b2a9;margin:2px 0 8px}
+.node{border:1px solid;border-radius:7px;padding:8px 12px;line-height:1.35;overflow-x:auto;overflow-y:hidden}
+.node .t{font-weight:600}
+.node .s{font-size:var(--s);margin-top:2px}
+.nrow{display:flex;gap:10px}.nrow>.node{flex:1}
+.g4{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0 10px;align-items:stretch}
+.solo{display:none}
+.ar{height:20px;position:relative}
+.ar::before{content:"";position:absolute;left:50%;top:2px;bottom:3px;border-left:1.6px solid #8a8a86}
+.ar::after{content:"";position:absolute;left:calc(50% - 4px);bottom:3px;width:7px;height:7px;border-right:1.6px solid #8a8a86;border-bottom:1.6px solid #8a8a86;transform:rotate(45deg)}
+.nn{background:#1b1b1a;border-color:#3a3a38;color:#fff}.nn .s{color:#b4b2a9}
+.no{background:#633806;border-color:#BA7517;color:#FAC775}.no .s{color:#EF9F27}
+.nbl{background:#3C3489;border-color:#7F77DD;color:#fff}.nbl .s{color:#E6E4FA}
+.ng{background:#085041;border-color:#1D9E75;color:#9FE1CB}.ng .s{color:#5DCAA5}
+.nr{background:#712B13;border-color:#D85A30;color:#F5C4B3}.nr .s{color:#F0997B}
+.dk.key{margin-top:20px;padding:10px}.dk.key .node{padding:4px 6px;font-size:var(--s)}
+@media(max-width:700px){.nrow{flex-wrap:wrap}.nrow>.node{flex:1 1 130px}.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g4.down{display:none}.solo{display:block}.rbox>.bd{padding:6px 10px 10px}.dk{padding:10px 8px}.dk .node{padding:8px 5px;font-size:13px}}
+#errors{background:var(--badbg);border:2px solid var(--bad);padding:10px 14px;margin-top:12px;font-size:var(--s)}
+.end{font-size:var(--s);color:var(--mute);padding-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header id="top">
+    <div class="disc" id="disc"></div>
+    <h1 id="titulo"></h1>
+    <div class="sub" id="sub"></div>
+    <div class="ctrls">
+      <div class="seg" id="bancos" role="group" aria-label="Banco de questões"></div>
+      <div class="seg" id="grupos" role="group" aria-label="Versão ou prova"></div>
+      <button class="btn" id="tipos" aria-expanded="false" aria-controls="panel" data-dica="Um clique marca o tipo para estudar só os marcados. Dois cliques no nome levam até ele."></button>
+    </div>
+    <p class="hint touch" id="bdica"></p>
+    <div id="panel" hidden></div>
+    <div class="tools mini" id="topo"><button class="btn" data-act="back" hidden>Voltar a responder</button><button class="btn" data-act="reset" data-dica="Suas marcações ficam salvas neste navegador.">Limpar respostas</button><button class="btn" data-act="undo" disabled>Desfazer</button></div>
+  </header>
+  <div id="errors" role="alert" hidden></div>
+  <section id="result" hidden aria-live="polite"></section>
+  <main id="main"></main>
+  <div class="tools"><button class="btn" id="back" hidden>Voltar a responder</button><button class="btn" id="reset" data-dica="Suas marcações ficam salvas neste navegador.">Limpar respostas</button><button class="btn" id="undo" disabled>Desfazer</button></div>
+  <p class="end touch">Suas marcações ficam salvas neste navegador.</p>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<div class="float">
+  <div class="prog" id="prog" role="progressbar" aria-label="Questões respondidas" aria-valuemin="0"><i></i></div>
+  <button class="btn" id="grade" hidden>Corrigir</button>
+</div>
+
+<script>
+/* ===================== DADOS: edite somente este bloco ===================== */
+const r=String.raw;
+const P=(...a)=>{let n=0;return a.map(s=>s.startsWith("<i>")?"<br>"+s:"<br><b>Passo "+(++n)+".</b> "+s).join("")};  /* resolução em passos */
+const PROVA={
+  id:"analexp-iqa240-p2-2026-2",
+  disciplina:"Química Analítica Farmacêutica Experimental (IQA 240), P2",
+  titulo:"Simulado da Prova 2",
+  subtitulo:"Permanganometria, argentimetria (Mohr e Volhard), EDTA e padronizações",
+  tituloResolucoes:"Resoluções por tipo de questão",
+  naoSei:true,
+  tipos:[
+    "Padronização com padrão primário",
+    "Teor de H₂O₂ por permanganometria",
+    "Bancada: permanganometria",
+    "Volhard: titulação de retorno",
+    "Bancada: Mohr e Volhard",
+    "Bancada: EDTA",
+    "Verdadeiro ou falso (misto)",
+    "Mohr: teor de NaCl",
+    "EDTA: Mg(OH)₂ no leite de magnésia",
+    "Diagnóstico de erro de bancada"
+  ],
+  bancos:[
+    {id:"sim",nome:"Simulado",titulo:"Simulado da Prova 2",dica:"Questões novas no estilo do caderno do bloco 2, em três versões, com resolução curta. Sem teste de Grubbs.",grupos:[["a","Prova A"],["b","Prova B"],["c","Prova C"]]},
+    {id:"ant",nome:"Provas antigas",titulo:"Prova 2 de 2026-2",dica:"As 5 questões da P2 de 2026-2 em múltipla escolha; o gabarito vem da resolução comentada da pasta.",grupos:[["p26","P2 2026-2"]]}
+  ],
+  resolucoes:[
+    {t:0,k:"C",como:r`Massa pesada (ou solução) de um padrão primário e o volume gasto de um titulante que <b>não</b> é padrão primário: KMnO₄, AgNO₃, KSCN, EDTA ou Na₂S₂O₃.`,
+     estr:r`mol do padrão $\times$ razão estequiométrica $=$ mol do titulante; divida pelo volume gasto (em L). Números criados para este exemplo.`,
+     enun:r`Na padronização de uma solução de Na₂S₂O₃, pesou-se 0,0856 g de KIO₃ (MM = 214,0 g/mol), que reagiu com excesso de KI em meio de H₂SO₄. O I₂ liberado consumiu 20,00 mL de tiossulfato. Dados: IO₃⁻ + 5 I⁻ + 6 H⁺ → 3 I₂ + 3 H₂O; I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻. A concentração do Na₂S₂O₃ é:`,
+     ops:[r`0,02000 mol/L`,r`0,06000 mol/L`,r`0,1200 mol/L`,r`0,04000 mol/L`],
+     pergs:[["o que a questão quer?","A concentração do titulante (tiossulfato), a partir de uma massa de padrão primário."],["qual a ponte entre KIO₃ e S₂O₃²⁻?","O I₂: 1 IO₃⁻ gera 3 I₂, e cada I₂ gasta 2 S₂O₃²⁻. Logo 1 IO₃⁻ equivale a 6 S₂O₃²⁻."],["caí na armadilha?","Parar em 3 (os 3 I₂) e esquecer que cada I₂ consome 2 tiossulfatos."]],
+     passos:[["PASSO 1 · MOL DE PADRÃO",["no",r`$n_{KIO_3}=\frac{0{,}0856}{214{,}0}$`,r`$=4{,}000\times10^{-4}$ mol`]],
+             ["PASSO 2 · RAZÃO",["nbl",r`$n_{S_2O_3^{2-}}=6\,n_{KIO_3}$`,r`$=2{,}400\times10^{-3}$ mol`]],
+             ["PASSO 3 · CONCENTRAÇÃO",["ng",r`$C=\frac{2{,}400\times10^{-3}}{0{,}02000\ \text{L}}=0{,}1200$ mol/L`,"resposta"]]],
+     alts:["usou 1 : 1 (esqueceu as duas reações)","parou nos 3 I₂ (razão 1 : 3)","conta certa (razão 1 : 6)","usou 1 : 2 (só a segunda reação)"]},
+
+    {t:1,k:"A",como:r`Água oxigenada diluída num balão, uma alíquota titulada com KMnO₄ e pedido em mol/L, g/L, % m/v ou volumes.`,
+     estr:r`$n_{MnO_4^-}\to n_{H_2O_2}=\frac52 n_{MnO_4^-}\to C_{dil}\to C_{conc}=C_{dil}\times fd$; depois $\times34{,}02$ (g/L) e $\times11{,}2$ (volumes). Números criados.`,
+     enun:r`10,00 mL de água oxigenada foram diluídos a 250,0 mL. Uma alíquota de 25,00 mL da solução diluída, em meio de H₂SO₄, consumiu 20,00 mL de KMnO₄ 0,02000 mol/L. O teor da amostra comercial é (MM H₂O₂ = 34,02 g/mol):`,
+     ops:[r`3,40% m/v e 11,2 volumes`,r`0,544% m/v e 1,79 volumes`,r`0,136% m/v e 0,448 volumes`,r`3,40% m/v e 22,4 volumes`],
+     pergs:[["o que a questão quer?","O teor da amostra comercial, não da solução diluída."],["qual a proporção?",r`2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ → 2 Mn²⁺ + 5 O₂ + 8 H₂O, logo $n_{H_2O_2}=\frac52 n_{MnO_4^-}$.`],["caí na armadilha?",r`Inverter para $\frac25$, esquecer o fator de diluição ou usar 22,4 L em vez de 11,2 L (1 mol de H₂O₂ gera só ½ mol de O₂).`]],
+     passos:[["PASSO 1 · MOL DE KMnO₄",["no",r`$0{,}02000\times0{,}02000=4{,}00\times10^{-4}$ mol`,"titulante gasto"]],
+             ["PASSO 2 · H₂O₂ NA ALÍQUOTA",["nbl",r`$\frac52\times4{,}00\times10^{-4}=1{,}00\times10^{-3}$ mol`,r`em 25,00 mL: $C_{dil}=0{,}0400$ mol/L`]],
+             ["PASSO 3 · AMOSTRA ORIGINAL",["nbl",r`$fd=\frac{250{,}0}{10{,}00}=25$`,r`$C=1{,}000$ mol/L`],["nbl",r`$1{,}000\times34{,}02=34{,}02$ g/L`,"÷ 10 dá % m/v"]],
+             ["PASSO 4 · RESULTADO",["ng",r`3,40% m/v`,"g/L dividido por 10"],["ng",r`$1{,}000\times11{,}2=11{,}2$ V`,"volumes de O₂"]]],
+     alts:["conta certa","inverteu a razão (usou 2/5)","esqueceu o fator de diluição","usou 22,4 L/mol em vez de 11,2"]},
+
+    {t:2,k:"B",como:r`Pergunta o porquê de uma etapa do preparo ou da titulação com KMnO₄: ácido, temperatura, MnSO₄, fervura, lã de vidro, leitura do menisco.`,
+     estr:r`Ligue cada etapa ao problema que ela evita. Exemplo criado.`,
+     enun:r`Durante a titulação de H₂O₂ com KMnO₄, a solução no erlenmeyer ficou turva e marrom antes do ponto final. A causa mais provável é:`,
+     ops:[r`aquecimento acima de 70 °C`,r`falta de H₂SO₄ no meio`,r`ausência de MnSO₄ sólido`,r`filtração do KMnO₄ em lã de vidro`],
+     pergs:[["o que é o marrom?","MnO₂ (Mn com nox +4), produto da redução incompleta do MnO₄⁻."],["quando ele se forma?","Quando faltam íons H⁺: o MnO₄⁻ recebe 3 elétrons em vez de 5."],["caí na armadilha?","Temperatura e MnSO₄ afetam a velocidade da padronização com oxalato, não a cor do produto."]],
+     passos:[["PASSO 1 · MEIO CERTO",["no",r`MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O`,"Mn²⁺ é incolor"]],
+             ["PASSO 2 · FALTA DE ÁCIDO",["nr",r`MnO₄⁻ → MnO₂ (marrom)`,"só 3 e⁻; turva e muda a estequiometria"]],
+             ["PASSO 3 · CONCLUSÃO",["ng","falta de H₂SO₄","resposta"]]],
+     alts:["afeta a padronização com oxalato (decompõe H₂C₂O₄), não forma marrom na H₂O₂","conta certa: sem H⁺ forma MnO₂","MnSO₄ só acelera a reação com oxalato; a H₂O₂ já é rápida a frio","lã de vidro é o filtro correto (papel e algodão é que reduzem o KMnO₄)"]},
+
+    {t:3,k:"D",como:r`Excesso conhecido de AgNO₃, HNO₃, óleo de soja, alúmen férrico e titulação do que sobrou com KSCN.`,
+     estr:r`$n_{Cl^-}=n_{Ag^+,\,adicionado}-n_{SCN^-}$; depois volte pela alíquota e pelo fator de diluição. Números criados.`,
+     enun:r`Um soro fisiológico foi diluído 20 vezes. A 10,00 mL do soro diluído adicionaram-se HNO₃, 20,00 mL de AgNO₃ 0,01000 mol/L, óleo de soja e Fe³⁺. O excesso de Ag⁺ consumiu 12,50 mL de KSCN 0,01000 mol/L. O teor de NaCl no soro comercial é (MM = 58,44 g/mol):`,
+     ops:[r`3,80% m/v`,r`0,0438% m/v`,r`1,46% m/v`,r`0,877% m/v`],
+     pergs:[["o que a questão quer?","% m/v de NaCl no soro sem diluir."],["quem reagiu com o cloreto?","Só a parte da prata que não sobrou: adicionado menos o que o KSCN titulou."],["caí na armadilha?","Somar em vez de subtrair, ou tratar o volume de KSCN como se fosse o cloreto."]],
+     passos:[["PASSO 1 · BALANÇO DE PRATA",[["no",r`$n_{Ag}=0{,}01000\times20{,}00=0{,}2000$ mmol`,"adicionado"],["no",r`$n_{SCN}=0{,}01000\times12{,}50=0{,}1250$ mmol`,"excesso"]]],
+             ["PASSO 2 · CLORETO",["nbl",r`$n_{Cl}=0{,}2000-0{,}1250=0{,}0750$ mmol`,r`em 10,00 mL: $C_{dil}=0{,}00750$ mol/L`]],
+             ["PASSO 3 · SORO ORIGINAL",["nbl",r`$0{,}00750\times20=0{,}150$ mol/L`,"fator de diluição"],["ng",r`$0{,}150\times58{,}44=8{,}77$ g/L $\Rightarrow$ 0,877% m/v`,"resposta"]]],
+     alts:["somou prata e tiocianato","esqueceu o fator de diluição","usou o KSCN como se fosse o cloreto (titulação direta)","conta certa"]},
+
+    {t:4,k:"A",como:r`Pergunta sobre pH, indicador, ordem de adição, NaHCO₃, HNO₃, óleo de soja ou Kps nos métodos de Mohr e Volhard.`,
+     estr:r`Para cada reagente, pergunte o que daria errado sem ele. Exemplo criado.`,
+     enun:r`No método de Mohr, o pH deve ficar entre cerca de 7 e 10 (com NaHCO₃) porque:`,
+     ops:[r`em meio ácido o CrO₄²⁻ vira Cr₂O₇²⁻ e não precipita com Ag⁺; em meio muito básico a prata precipita como AgOH/Ag₂O`,r`em meio ácido o Fe³⁺ hidrolisa e precipita, inutilizando o indicador`,r`em meio básico o AgCl se redissolve como complexo de prata`,r`o NaHCO₃ reage com o Cl⁻ e libera CO₂, que agita a solução`],
+     pergs:[["de quem depende o ponto final?","Do Ag₂CrO₄ vermelho-tijolo, que exige CrO₄²⁻ livre."],["e se o pH subir demais?","OH⁻ precipita a prata (AgOH/Ag₂O) e consome titulante."],["caí na armadilha?","Fe³⁺ e hidrólise são do Volhard, não do Mohr."]],
+     passos:[["PASSO 1 · pH BAIXO",["nr",r`2 CrO₄²⁻ + 2 H⁺ → Cr₂O₇²⁻ + H₂O`,"sem cromato, sem viragem"]],
+             ["PASSO 2 · pH ALTO",["nr",r`Ag⁺ + OH⁻ → AgOH (Ag₂O)`,"gasta AgNO₃"]],
+             ["PASSO 3 · PAPEL DO NaHCO₃",["ng","tampona entre 7 e 10","e serve de fundo branco"]]],
+     alts:["conta certa","descreve o Volhard (Fe³⁺ só sobrevive em meio de HNO₃)","AgCl não se redissolve em pH 10 nesse método","NaHCO₃ não reage com Cl⁻; ele tampona o meio"]},
+
+    {t:5,k:"C",como:r`Pergunta sobre tampão pH 10, NET, estequiometria 1 : 1, sal dissódico ou preparo do leite de magnésia.`,
+     estr:r`Lembre a reação $M^{2+}+H_2Y^{2-}\to MY^{2-}+2H^+$: quase tudo sai dela. Exemplo criado.`,
+     enun:r`Na titulação de Mg²⁺ com EDTA, adicionam-se 5 mL de tampão NH₄Cl/NH₄OH pH 10 porque:`,
+     ops:[r`o NET só fica rosa em meio ácido`,r`o tampão precipita o Ca²⁺ interferente`,r`a reação libera H⁺, e em meio ácido o EDTA não fica na forma Y⁴⁻ nem forma complexo estável com Mg²⁺`,r`o tampão aumenta a solubilidade do Mg(OH)₂`],
+     pergs:[["o que a reação libera?","2 H⁺ por metal complexado: o pH cairia sem tampão."],["por que pH alto?","Ca²⁺ e Mg²⁺ têm Kform moderado e só competem bem com o H⁺ quando o EDTA está desprotonado (Y⁴⁻)."],["caí na armadilha?","O Mg(OH)₂ já foi dissolvido no HCl 6 mol/L, antes de avolumar."]],
+     passos:[["PASSO 1 · REAÇÃO",["no",r`Mg²⁺ + H₂Y²⁻ → MgY²⁻ + 2 H⁺`,"libera ácido"]],
+             ["PASSO 2 · SEM TAMPÃO",["nr","pH cai, equilíbrio volta","complexação incompleta"]],
+             ["PASSO 3 · COM TAMPÃO",["ng","pH 10: predomina Y⁴⁻","titulação quantitativa"]]],
+     alts:["NET é metalocrômico e também ácido-base; a viragem rosa → azul é em pH 10","o tampão não precipita Ca²⁺ (Ca²⁺ também é titulado em pH 10)","conta certa","a dissolução foi feita no HCl; o tampão não tem esse papel"]},
+
+    {t:6,k:"B",como:r`Quatro afirmações misturando as práticas; a resposta é a sequência de V e F.`,
+     estr:r`Julgue cada item sozinho e só depois procure a sequência. Exemplo criado.`,
+     enun:r`Julgue: (I) A titulação da H₂O₂ com KMnO₄ é feita a frio. (II) No Volhard, o Fe³⁺ pode ser adicionado antes do óleo de soja. (III) O EDTA reage 1 : 1 com qualquer cátion metálico. (IV) No Mohr, deve-se diluir bem a amostra com água destilada no erlenmeyer.`,
+     ops:[r`V, V, V, F`,r`V, F, V, F`,r`F, F, V, V`,r`V, F, F, F`],
+     pergs:[["item I?","V: a reação com H₂O₂ já é rápida à temperatura ambiente; só a padronização com oxalato é a quente."],["item II?","F: primeiro o óleo e 1 min de agitação, depois o Fe³⁺."],["caí na armadilha?",r`Item III é V (1 : 1 independe da carga); item IV é F (não se adiciona água no Mohr, para não diluir o indicador).`]],
+     passos:[["PASSO 1 · ITENS",[["ng","I: V","H₂O₂ a frio"],["nr","II: F","óleo antes do Fe³⁺"]],[["ng","III: V","sempre 1 : 1"],["nr","IV: F","sem água no Mohr"]]],
+             ["PASSO 2 · SEQUÊNCIA",["ng","V, F, V, F","resposta"]]],
+     alts:["errou o item II (ordem de adição do Volhard)","conta certa","errou I (confundiu com a padronização a quente) e IV","errou o item III (achou que depende da carga)"]},
+
+    {t:7,k:"A",como:r`Titulação direta do cloreto com AgNO₃ e K₂CrO₄, às vezes com ensaio em branco e fator de diluição.`,
+     estr:r`Desconte o branco do volume gasto, use 1 : 1 (Ag⁺ : Cl⁻), multiplique pelo fator de diluição e converta para g/L e % m/v. Números criados.`,
+     enun:r`Um soro (rótulo 0,90% m/v) foi diluído 20 vezes. Uma alíquota de 10,00 mL gastou 7,60 mL de AgNO₃ 0,01000 mol/L pelo método de Mohr; o ensaio em branco gastou 0,10 mL. O teor de NaCl no soro é:`,
+     ops:[r`0,877% m/v`,r`0,888% m/v`,r`0,0438% m/v`,r`1,75% m/v`],
+     pergs:[["o que o branco faz?","Mede o AgNO₃ gasto só para formar Ag₂CrO₄ visível; esse volume não reagiu com o cloreto."],["qual a proporção?","Ag⁺ + Cl⁻ → AgCl: 1 : 1. O 2 : 1 do Ag₂CrO₄ é só o indicador."],["caí na armadilha?","Usar 2 : 1 ou esquecer o branco."]],
+     passos:[["PASSO 1 · VOLUME LÍQUIDO",["no",r`$7{,}60-0{,}10=7{,}50$ mL`,"desconta o branco"]],
+             ["PASSO 2 · DILUÍDO",["nbl",r`$C_{dil}=\frac{0{,}01000\times7{,}50}{10{,}00}=0{,}00750$ mol/L`,"1 : 1"]],
+             ["PASSO 3 · SORO",["ng",r`$0{,}00750\times20\times58{,}44=8{,}77$ g/L $=$ 0,877% m/v`,"erro de −2,6%; dentro de 0,85 a 0,95%"]]],
+     alts:["conta certa","não descontou o branco","esqueceu o fator de diluição","usou 2 : 1 (estequiometria do Ag₂CrO₄)"]},
+
+    {t:8,k:"A",como:r`Massa pesada de leite de magnésia, dissolução em HCl, balão volumétrico, alíquota titulada com EDTA em pH 10.`,
+     estr:r`$n_{Mg}=C_{EDTA}V_{EDTA}$; massa na alíquota $=n\times58{,}30$; multiplique por (balão ÷ alíquota); divida pela massa pesada. Números criados.`,
+     enun:r`Pesou-se 3,5000 g de leite de magnésia, dissolveu-se em HCl 6,0 mol/L e avolumou-se a 250,00 mL. Uma alíquota de 10,00 mL consumiu 18,00 mL de EDTA 0,01000 mol/L. O teor de Mg(OH)₂ (MM = 58,30 g/mol) é:`,
+     ops:[r`7,50% m/m`,r`0,300% m/m`,r`3,13% m/m`,r`3,75% m/m`],
+     pergs:[["qual a proporção?","1 : 1, sempre, entre EDTA e metal."],["quantas alíquotas cabem no balão?","250,00 ÷ 10,00 = 25."],["caí na armadilha?","Usar a massa atômica do Mg (24,31) em vez da MM do Mg(OH)₂, ou esquecer o ×25."]],
+     passos:[["PASSO 1 · MOL NA ALÍQUOTA",["no",r`$0{,}01000\times0{,}01800=1{,}800\times10^{-4}$ mol`,"1 : 1"]],
+             ["PASSO 2 · MASSA",[["nbl",r`$1{,}800\times10^{-4}\times58{,}30=10{,}49$ mg`,"na alíquota"],["nbl",r`$\times25=0{,}2624$ g`,"no balão"]]],
+             ["PASSO 3 · TEOR",["ng",r`$\frac{0{,}2624}{3{,}5000}\times100=7{,}50$% m/m`,"em 15 mL (15,700 g): 1177 mg, erro de −1,9%"]]],
+     alts:["conta certa","esqueceu o ×25 do balão","usou 24,31 (Mg) em vez de 58,30 (Mg(OH)₂)","dividiu o mol por 2 (achou que era 1 : 2)"]},
+
+    {t:9,k:"B",como:r`Descreve um descuido de bancada e pergunta se o resultado fica superestimado, subestimado ou inviabilizado.`,
+     estr:r`Siga o volume gasto: o erro faz gastar mais ou menos titulante? Depois veja se esse volume está no numerador ou no denominador da conta. Exemplo criado.`,
+     enun:r`Na padronização do KMnO₄ com Na₂C₂O₄, o aluno aqueceu o erlenmeyer acima de 80 °C. A concentração calculada do KMnO₄ fica:`,
+     ops:[r`subestimada, porque se gasta mais KMnO₄`,r`superestimada, porque se gasta menos KMnO₄`,r`inalterada, porque o oxalato é padrão primário`,r`inviabilizada, porque forma MnO₂`],
+     pergs:[["o que acontece acima de 70 °C?","O ácido oxálico se decompõe: H₂C₂O₄ → CO₂ + CO + H₂O."],["e o volume gasto?","Sobra menos oxalato para reagir, então gasta-se menos KMnO₄."],["caí na armadilha?",r`$C_{KMnO_4}=\frac{2\,n_{ox}}{5\,V}$: V menor no denominador dá C maior.`]],
+     passos:[["PASSO 1 · FENÔMENO",["nr",r`H₂C₂O₄ → CO₂ + CO + H₂O`,"perde oxalato"]],
+             ["PASSO 2 · VOLUME",["nbl","menos KMnO₄ gasto","V cai"]],
+             ["PASSO 3 · CONTA",["ng",r`$C=\frac{2\,n_{ox}}{5\,V}$ aumenta`,"superestimada"]]],
+     alts:["errou o sentido do volume","conta certa","o padrão é bom, mas foi destruído pelo calor","MnO₂ marrom é sinal de falta de ácido, não de calor"]}
+  ],
+  questoes:[
+    /* ---------------- PROVA A ---------------- */
+    {b:"sim",g:"a",t:0,s:r`Pesou-se 0,1340 g de Na₂C₂O₄ (MM = 134,0 g/mol), dissolveu-se em H₂SO₄ e titulou-se a quente (abaixo de 70 °C) com KMnO₄, gastando-se 25,00 mL. Reação: 2 MnO₄⁻ + 5 C₂O₄²⁻ + 16 H⁺ → 2 Mn²⁺ + 10 CO₂ + 8 H₂O. A concentração do KMnO₄ é:`,o:[r`0,04000 mol/L`,r`0,01600 mol/L`,r`0,1000 mol/L`,r`0,008000 mol/L`],k:"B",res:P(r`Reação: 2 MnO₄⁻ + 5 C₂O₄²⁻ + 16 H⁺ → 2 Mn²⁺ + 10 CO₂ + 8 H₂O, logo $n_{MnO_4^-}=\frac25\,n_{ox}$.`,r`Mol de oxalato pesado: $n_{ox}=\frac{0{,}1340\ \text{g}}{134{,}0\ \text{g/mol}}=1{,}000\times10^{-3}$ mol.`,r`Mol de permanganato: $n_{MnO_4^-}=\frac25\times1{,}000\times10^{-3}=4{,}000\times10^{-4}$ mol.`,r`Concentração: $C=\frac{4{,}000\times10^{-4}\ \text{mol}}{0{,}02500\ \text{L}}=0{,}01600$ mol/L.`,r`<i>Armadilha:</i> inverter para 5/2 dá 0,1000; usar 1 : 1 dá 0,04000.`)},
+    {b:"sim",g:"a",t:0,s:r`Para padronizar Na₂S₂O₃, pesou-se 0,1070 g de KIO₃ (MM = 214,0 g/mol), adicionou-se KI 10% e H₂SO₄; o I₂ liberado consumiu 30,00 mL de tiossulfato. Dados: IO₃⁻ + 5 I⁻ + 6 H⁺ → 3 I₂ + 3 H₂O; I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻. A concentração do Na₂S₂O₃ é:`,o:[r`0,05000 mol/L`,r`0,01667 mol/L`,r`0,03333 mol/L`,r`0,1000 mol/L`],k:"D",res:P(r`Juntando as reações: 1 IO₃⁻ → 3 I₂, e cada I₂ gasta 2 S₂O₃²⁻. Logo $n_{S_2O_3^{2-}}=6\,n_{KIO_3}$.`,r`Mol de iodato: $n=\frac{0{,}1070}{214{,}0}=5{,}000\times10^{-4}$ mol.`,r`Mol de tiossulfato: $6\times5{,}000\times10^{-4}=3{,}000\times10^{-3}$ mol.`,r`Concentração: $\frac{3{,}000\times10^{-3}}{0{,}03000\ \text{L}}=0{,}1000$ mol/L.`,r`<i>Armadilha:</i> parar nos 3 I₂ (razão 1 : 3) dá 0,05000.`)},
+    {b:"sim",g:"a",t:1,s:r`10,00 mL de água oxigenada comercial foram diluídos a 250,0 mL. Uma alíquota de 25,00 mL, em H₂SO₄, consumiu 22,00 mL de KMnO₄ 0,02000 mol/L. O teor da amostra comercial é (MM H₂O₂ = 34,02 g/mol; CNTP):`,o:[r`3,74% m/v e 12,3 volumes`,r`0,599% m/v e 1,97 volumes`,r`0,150% m/v e 0,493 volumes`,r`3,74% m/v e 24,6 volumes`],k:"A",res:P(r`Reação: 2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ → 2 Mn²⁺ + 5 O₂ + 8 H₂O, logo $n_{H_2O_2}=\frac52\,n_{MnO_4^-}$.`,r`Mol de KMnO₄ gasto: $0{,}02000\times0{,}02200=4{,}400\times10^{-4}$ mol.`,r`Mol de H₂O₂ na alíquota: $\frac52\times4{,}400\times10^{-4}=1{,}100\times10^{-3}$ mol, em 25,00 mL: $C_{dil}=0{,}04400$ mol/L.`,r`Fator de diluição: $fd=\frac{250{,}0}{10{,}00}=25$, então $C_{conc}=0{,}04400\times25=1{,}100$ mol/L.`,r`% m/v: $1{,}100\times34{,}02=37{,}42$ g/L $\Rightarrow$ 3,74 g em 100 mL $=3{,}74$% m/v.`,r`Volumes: 1 mol de H₂O₂ libera ½ mol de O₂ $=11{,}2$ L, então $1{,}100\times11{,}2=12{,}3$ volumes.`)},
+    {b:"sim",g:"a",t:3,s:r`Um soro fisiológico foi diluído 10 vezes (25,00 mL a 250,0 mL). A 10,00 mL do soro diluído adicionaram-se HNO₃, exatamente 25,00 mL de AgNO₃ 0,01000 mol/L, óleo de soja (agitação por 1 min) e Fe³⁺. O excesso consumiu 9,60 mL de KSCN 0,01000 mol/L. O teor de NaCl no soro comercial (MM = 58,44 g/mol) é:`,o:[r`2,02% m/v`,r`0,561% m/v`,r`0,900% m/v`,r`0,0900% m/v`],k:"C",res:P(r`Balanço do retorno: $n_{Cl^-}=n_{Ag^+,\,adic}-n_{SCN^-}$ (as duas reações são 1 : 1).`,r`Prata adicionada: $0{,}01000\times25{,}00=0{,}2500$ mmol.`,r`Prata em excesso (titulada pelo KSCN): $0{,}01000\times9{,}60=0{,}0960$ mmol.`,r`Cloreto na alíquota: $0{,}2500-0{,}0960=0{,}1540$ mmol, em 10,00 mL: $C_{dil}=0{,}01540$ mol/L.`,r`Soro original ($fd=250{,}0/25{,}00=10$): $0{,}1540$ mol/L $\times58{,}44=9{,}00$ g/L $=0{,}900$% m/v.`,r`<i>Armadilha:</i> somar dá 2,02%; esquecer o fd dá 0,0900%.`)},
+    {b:"sim",g:"a",t:2,s:r`Na padronização do KMnO₄ com oxalato de sódio, adiciona-se MnSO₄ sólido e aquece-se a solução abaixo de 70 °C. A justificativa correta é:`,o:[r`o MnSO₄ fornece H⁺ e o calor evita a formação de MnO₂`,r`o MnSO₄ é o indicador e o calor intensifica a cor rosa`,r`o Mn²⁺ catalisa a reação lenta (autocatálise) e acima de 70 °C o ácido oxálico se decompõe`,r`o MnSO₄ precipita impurezas e o calor elimina o O₂ dissolvido`],k:"C",res:P(r`A reação MnO₄⁻ + C₂O₄²⁻ é lenta no início, à temperatura ambiente.`,r`O Mn²⁺ formado (ou adicionado como MnSO₄) catalisa a própria reação: é a autocatálise. Por isso se põe MnSO₄ antes de titular.`,r`O aquecimento brando acelera, mas acima de 70 °C o ácido oxálico se decompõe: H₂C₂O₄ → CO₂ + CO + H₂O, e parte do padrão se perde.`,r`As outras alternativas erram o papel: o indicador é o próprio KMnO₄, o H⁺ vem do H₂SO₄, e o MnO₂ se evita com ácido suficiente.`)},
+    {b:"sim",g:"a",t:4,s:r`No método de Mohr, o AgCl (Kps = 1,8 × 10⁻¹⁰) precipita antes do Ag₂CrO₄ (Kps = 1,3 × 10⁻¹²), embora o Kps do cromato de prata seja menor. Isso acontece porque:`,o:[r`o cromato só é adicionado depois do ponto de equivalência`,r`o Ag₂CrO₄ é um sal 2 : 1, cuja solubilidade molar é maior que a do AgCl`,r`o NaHCO₃ impede a precipitação do cromato até o fim`,r`o AgCl tem cor mais intensa e aparece primeiro`],k:"B",res:P(r`Kps só compara solubilidade direto entre sais de mesma estequiometria.`,r`AgCl (1 : 1): $K_{ps}=s^2\Rightarrow s=\sqrt{1{,}8\times10^{-10}}\approx1{,}3\times10^{-5}$ mol/L.`,r`Ag₂CrO₄ (2 : 1): $K_{ps}=4s^3\Rightarrow s=\sqrt[3]{1{,}3\times10^{-12}/4}\approx6{,}9\times10^{-5}$ mol/L.`,r`O AgCl é o menos solúvel, então precipita primeiro; o Ag₂CrO₄ vermelho-tijolo só aparece com o excesso de Ag⁺ depois do ponto de equivalência.`)},
+    {b:"sim",g:"a",t:4,s:r`No método de Volhard para cloreto, adicionam-se 2 mL de óleo de soja com agitação por 1 min antes do Fe³⁺ porque:`,o:[r`o óleo neutraliza o excesso de HNO₃`,r`o óleo dissolve o Fe³⁺ e intensifica o vermelho`,r`o óleo evita a fotodecomposição do AgNO₃`,r`o AgSCN é menos solúvel que o AgCl, e o óleo isola o AgCl para que o SCN⁻ não o converta em AgSCN`],k:"D",res:P(r`Compare os Kps (mesma estequiometria 1 : 1): AgSCN $1{,}3\times10^{-12}$ é menor que AgCl $1{,}8\times10^{-10}$, logo AgSCN é menos solúvel.`,r`Sem proteção, o titulante ataca o precipitado: AgCl + SCN⁻ → AgSCN + Cl⁻, gastando KSCN a mais.`,r`O óleo de soja, com 1 min de agitação vigorosa, envolve o AgCl numa película apolar e o isola da solução.`,r`Só então se adiciona o Fe³⁺ e titula-se o excesso de Ag⁺.`)},
+    {b:"sim",g:"a",t:5,s:r`Na titulação de Mg²⁺ com EDTA dissódico, adiciona-se tampão NH₄Cl/NH₄OH pH 10. O motivo é:`,o:[r`a reação M²⁺ + H₂Y²⁻ → MY²⁻ + 2 H⁺ acidifica o meio, e Mg²⁺ só é complexado quantitativamente com o EDTA desprotonado (Y⁴⁻)`,r`o tampão é necessário para dissolver o Mg(OH)₂ da amostra`,r`o NET só muda de cor em meio fortemente ácido`,r`o tampão mascara o Mg²⁺ para titular só o Ca²⁺`],k:"A",res:P(r`Reação com o sal dissódico: Mg²⁺ + H₂Y²⁻ → MgY²⁻ + 2 H⁺. Cada metal complexado libera 2 H⁺.`,r`Sem tampão o pH cairia e o equilíbrio voltaria para a esquerda (complexo se desfaz).`,r`Mg²⁺ e Ca²⁺ têm Kform moderado: só competem com o H⁺ quando o EDTA está desprotonado (Y⁴⁻), o que exige pH ≈ 10.`,r`O tampão NH₄Cl/NH₄OH segura o pH em 10. O Mg(OH)₂ já foi dissolvido antes, no HCl 6 mol/L.`)},
+    {b:"sim",g:"a",t:6,s:r`Julgue: (I) O KMnO₄ é lido na bureta pela borda superior do menisco. (II) No Mohr, adiciona-se óleo de soja antes de titular. (III) O EDTA é padrão primário e dispensa padronização. (IV) No Volhard, usa-se HNO₃ para impedir a hidrólise do Fe³⁺.`,o:[r`V, V, F, V`,r`V, F, F, V`,r`F, F, V, V`,r`V, F, V, F`],k:"B",res:P(r`I: V. A solução de KMnO₄ é escura e opaca; lê-se a borda superior do menisco.`,r`II: F. O óleo de soja é do Volhard (protege o AgCl); no Mohr não se usa.`,r`III: F. O EDTA (sal dissódico) não é padrão primário; padroniza-se com CaCO₃.`,r`IV: V. Em meio neutro o Fe³⁺ hidrolisa e precipita; o HNO₃ impede isso.`,r`Sequência: V, F, F, V.`)},
+    {b:"sim",g:"a",t:7,s:r`Padronização: 10,00 mL de NaCl 0,01000 mol/L gastaram 10,50 mL de AgNO₃ (Mohr, K₂CrO₄ e NaHCO₃). Amostra: um soro diluído 20 vezes; 10,00 mL gastaram 8,20 mL do mesmo AgNO₃. O branco gastou 0,50 mL. O teor de NaCl no soro comercial é (MM = 58,44 g/mol):`,o:[r`0,958% m/v`,r`0,0450% m/v`,r`1,80% m/v`,r`0,900% m/v`],k:"D",res:P(r`Desconte o branco dos dois volumes: padronização $10{,}50-0{,}50=10{,}00$ mL; amostra $8{,}20-0{,}50=7{,}70$ mL.`,r`AgNO₃ (1 : 1 com NaCl): $C_{Ag}=\frac{0{,}01000\times10{,}00}{10{,}00}=0{,}01000$ mol/L.`,r`Soro diluído: $C_{dil}=\frac{0{,}01000\times7{,}70}{10{,}00}=0{,}00770$ mol/L.`,r`Soro original: $0{,}00770\times20=0{,}1540$ mol/L.`,r`% m/v: $0{,}1540\times58{,}44=9{,}00$ g/L $=0{,}900$% m/v.`,r`<i>Armadilha:</i> esquecer o branco na amostra dá 0,958%; usar 2 : 1 (estequiometria do Ag₂CrO₄, que é só o indicador) dá 1,80%.`)},
+    {b:"sim",g:"a",t:8,s:r`Pesou-se 5,0000 g de leite de magnésia, dissolveu-se em HCl 6,0 mol/L e avolumou-se a 250,00 mL. Uma alíquota de 10,00 mL, com tampão pH 10 e NET, consumiu 20,00 mL de EDTA 0,01000 mol/L. O teor de Mg(OH)₂ (MM = 58,30 g/mol) é:`,o:[r`0,233% m/m`,r`2,43% m/m`,r`5,83% m/m`,r`2,92% m/m`],k:"C",res:P(r`EDTA reage 1 : 1 com Mg²⁺: $n_{Mg}=C_{EDTA}V_{EDTA}=0{,}01000\times0{,}02000=2{,}000\times10^{-4}$ mol.`,r`Massa de Mg(OH)₂ na alíquota: $2{,}000\times10^{-4}\times58{,}30=0{,}01166$ g $=11{,}66$ mg.`,r`No balão (250,00 ÷ 10,00 = 25 alíquotas): $0{,}01166\times25=0{,}2915$ g.`,r`Teor: $\frac{0{,}2915}{5{,}0000}\times100=5{,}83$% m/m.`,r`<i>Armadilha:</i> usar a massa do Mg (24,31) dá 2,43%; esquecer o ×25 dá 0,233%.`)},
+    {b:"sim",g:"a",t:9,s:r`No método de Volhard, o aluno esqueceu de adicionar o óleo de soja antes de titular com KSCN. O teor de cloreto calculado fica:`,o:[r`subestimado, porque o SCN⁻ converte AgCl em AgSCN e gasta-se mais KSCN`,r`superestimado, porque o AgCl se redissolve`,r`inalterado, porque o óleo só melhora a visualização`,r`inviabilizado, porque o Fe³⁺ precipita`],k:"A",res:P(r`Sem o óleo, o AgCl fica exposto ao SCN⁻ e se converte em AgSCN (menos solúvel).`,r`Isso consome KSCN a mais no retorno: $V_{SCN}$ aumenta.`,r`Na conta $n_{Cl}=n_{Ag,adic}-n_{SCN}$, o termo subtraído fica maior.`,r`Logo o cloreto calculado fica <b>subestimado</b>.`)},
+
+    /* ---------------- PROVA B ---------------- */
+    {b:"sim",g:"b",t:0,s:r`Na padronização do EDTA, 25,00 mL de solução de CaCO₃ 1,0010 g/L (MM = 100,10 g/mol), com tampão pH 10 e NET, consumiram 20,00 mL de EDTA. A concentração do EDTA é:`,o:[r`0,01250 mol/L`,r`0,008000 mol/L`,r`0,02500 mol/L`,r`1,251 mol/L`],k:"A",res:P(r`CaCO₃ em mol/L: $\frac{1{,}0010\ \text{g/L}}{100{,}10\ \text{g/mol}}=0{,}01000$ mol/L.`,r`Mol de Ca²⁺ na alíquota: $0{,}01000\times25{,}00=0{,}2500$ mmol.`,r`EDTA reage 1 : 1: $C_{EDTA}=\frac{0{,}2500\ \text{mmol}}{20{,}00\ \text{mL}}=0{,}01250$ mol/L.`,r`<i>Armadilha:</i> trocar os volumes dá 0,008000; esquecer de converter g/L em mol/L dá 1,251.`)},
+    {b:"sim",g:"b",t:0,s:r`Dissolveu-se 0,2922 g de NaCl padrão primário (MM = 58,44 g/mol) em balão de 250,00 mL. Uma alíquota de 20,00 mL consumiu 25,00 mL de AgNO₃ pelo método de Mohr. A concentração do AgNO₃ é:`,o:[r`0,02500 mol/L`,r`0,2000 mol/L`,r`0,01600 mol/L`,r`0,03200 mol/L`],k:"C",res:P(r`NaCl no balão: $\frac{0{,}2922}{58{,}44}=5{,}000\times10^{-3}$ mol em 250,00 mL, logo $C_{NaCl}=0{,}02000$ mol/L.`,r`Mol de Cl⁻ na alíquota: $0{,}02000\times20{,}00=0{,}4000$ mmol.`,r`Ag⁺ + Cl⁻ → AgCl (1 : 1): $C_{Ag}=\frac{0{,}4000}{25{,}00}=0{,}01600$ mol/L.`,r`<i>Armadilha:</i> usar todo o NaCl do balão (sem a alíquota) dá 0,2000.`)},
+    {b:"sim",g:"b",t:1,s:r`Uma água oxigenada rotulada como 20 volumes foi analisada: 5,00 mL foram diluídos a 250,0 mL e uma alíquota de 10,00 mL consumiu 7,00 mL de KMnO₄ 0,02000 mol/L. O teor em volumes de O₂ e o erro relativo frente ao rótulo são:`,o:[r`3,14 volumes e −84%`,r`19,6 volumes e −2,0%`,r`39,2 volumes e +96%`,r`0,392 volume e −98%`],k:"B",res:P(r`$n_{H_2O_2}=\frac52\,n_{MnO_4^-}$ (2 MnO₄⁻ : 5 H₂O₂).`,r`KMnO₄ gasto: $0{,}02000\times0{,}00700=1{,}400\times10^{-4}$ mol.`,r`H₂O₂ na alíquota: $\frac52\times1{,}400\times10^{-4}=3{,}500\times10^{-4}$ mol, em 10,00 mL: $C_{dil}=0{,}03500$ mol/L.`,r`Fator de diluição: $\frac{250{,}0}{5{,}00}=50$, logo $C_{conc}=1{,}750$ mol/L.`,r`Volumes: $1{,}750\times11{,}2=19{,}6$ V.`,r`Erro relativo: $\frac{19{,}6-20}{20}\times100=-2{,}0$%.`)},
+    {b:"sim",g:"b",t:3,s:r`1,4610 g de sal de cozinha foram dissolvidos em 250,0 mL. A uma alíquota de 10,00 mL adicionaram-se HNO₃, 25,00 mL de AgNO₃ 0,05000 mol/L, óleo de soja e alúmen férrico; o excesso consumiu 5,40 mL de KSCN 0,05000 mol/L. O teor de NaCl no sal (MM = 58,44 g/mol) é:`,o:[r`152% m/m`,r`27,0% m/m`,r`3,92% m/m`,r`98,0% m/m`],k:"D",res:P(r`$n_{Cl}=n_{Ag,adic}-n_{SCN}$.`,r`Prata adicionada: $0{,}05000\times25{,}00=1{,}250$ mmol; excesso: $0{,}05000\times5{,}40=0{,}270$ mmol.`,r`Cloreto na alíquota: $1{,}250-0{,}270=0{,}980$ mmol.`,r`No balão (250,0 ÷ 10,00 = 25): $0{,}980\times25=24{,}5$ mmol de NaCl.`,r`Massa: $0{,}0245\ \text{mol}\times58{,}44=1{,}432$ g; teor $=\frac{1{,}432}{1{,}4610}\times100=98{,}0$% m/m.`)},
+    {b:"sim",g:"b",t:2,s:r`Sobre o preparo da solução de KMnO₄, a afirmação correta é:`,o:[r`ferve-se por 30 min para oxidar a matéria orgânica da água e filtra-se em lã de vidro, porque papel e algodão reduzem o permanganato`,r`filtra-se em papel de filtro para reter o MnO₂ e guarda-se em frasco transparente`,r`o KMnO₄ é padrão primário, então basta pesar e dissolver`,r`ferve-se para eliminar o Mn²⁺ autocatalisador antes de guardar`],k:"A",res:P(r`KMnO₄ não é padrão primário: contém MnO₂ e se decompõe com luz, calor, O₂ e matéria orgânica da água.`,r`Ferve-se 30 min para oxidar de vez a matéria orgânica da água (forma MnO₂).`,r`Filtra-se em lã de vidro para tirar o MnO₂; papel e algodão são redutores e consumiriam o permanganato.`,r`Guarda-se em frasco escuro e padroniza-se com oxalato. O Mn²⁺ não é eliminado pela fervura; ele é o catalisador da padronização.`)},
+    {b:"sim",g:"b",t:4,s:r`No método de Mohr, usa-se [CrO₄²⁻] ≈ 5 × 10⁻³ mol/L, menor que o valor teórico (≈ 7 × 10⁻³ mol/L). O motivo é:`,o:[r`economizar K₂CrO₄, que é caro`,r`evitar que o cromato precipite com o Na⁺`,r`o amarelo intenso do cromato mascararia o início do vermelho-tijolo do Ag₂CrO₄`,r`baixar o pH do meio para a faixa ideal`],k:"C",res:P(r`Na concentração teórica (≈ 7 × 10⁻³ mol/L) o Ag₂CrO₄ precipitaria exatamente no ponto de equivalência.`,r`Mas tanto cromato deixa a solução amarela forte e esconde o início do vermelho-tijolo.`,r`Usa-se ≈ 5 × 10⁻³ mol/L: cor mais clara, com erro do ponto final de cerca de 0,05%.`)},
+    {b:"sim",g:"b",t:4,s:r`No método de Volhard, a amostra é fortemente acidificada com HNO₃ (e não com HCl) porque:`,o:[r`o HNO₃ oxida o Cl⁻ e facilita a precipitação`,r`em meio neutro o Fe³⁺ hidrolisa e precipita; HCl adicionaria cloreto à amostra`,r`o HNO₃ dissolve o óleo de soja`,r`em meio ácido o AgSCN fica mais solúvel que o AgCl`],k:"B",res:P(r`O indicador do Volhard é o Fe³⁺, que forma [Fe(SCN)]²⁺ vermelho.`,r`Em meio neutro ou básico o Fe³⁺ hidrolisa e precipita como Fe(OH)₃, e o indicador some.`,r`O HNO₃ mantém o meio ácido sem trazer interferente; o HCl adicionaria Cl⁻, que é o próprio analito.`)},
+    {b:"sim",g:"b",t:5,s:r`Sobre o indicador negro de eriocromo T (NET) na titulação com EDTA, é correto afirmar:`,o:[r`deve-se usar bastante NET para a viragem ficar mais nítida`,r`o NET forma com o metal um complexo mais estável que o metal-EDTA`,r`a viragem no ponto final é de azul para rosa`,r`exige Kform(M-EDTA) > Kform(M-NET), e a viragem é de rosa (M-NET) para azul (NET livre)`],k:"D",res:P(r`Condição: o complexo metal-EDTA tem de ser mais estável que o metal-NET, $K_f(M\text{-}EDTA)>K_f(M\text{-}NET)$.`,r`Antes do ponto final o metal está ligado ao NET: rosa (rosa-violeta).`,r`No ponto final o EDTA tira o metal do NET, que fica livre: azul em pH 10.`,r`Usa-se pouco NET para não consumir titulante nem escurecer a solução.`)},
+    {b:"sim",g:"b",t:6,s:r`Julgue: (I) Na padronização do KMnO₄ com oxalato, aquece-se abaixo de 70 °C. (II) Filtra-se a solução de KMnO₄ em algodão. (III) No Mohr, o NaHCO₃ tampona o meio e serve de fundo branco. (IV) O amido é o indicador da titulação com EDTA.`,o:[r`V, V, V, F`,r`F, F, V, F`,r`V, F, V, F`,r`V, F, F, V`],k:"C",res:P(r`I: V. Padronização com oxalato é a quente, abaixo de 70 °C.`,r`II: F. Filtra-se em lã de vidro; algodão é redutor.`,r`III: V. NaHCO₃ tampona entre 7 e 10 e serve de fundo branco.`,r`IV: F. Amido é de iodometria; EDTA usa NET.`,r`Sequência: V, F, V, F.`)},
+    {b:"sim",g:"b",t:7,s:r`Um soro rotulado 0,90% m/v foi diluído (20,00 mL a 250,0 mL). Uma alíquota de 10,00 mL gastou 12,00 mL de AgNO₃ 0,01000 mol/L pelo método de Mohr. O teor de NaCl e a conformidade com a faixa farmacopeica (0,85 a 0,95% m/v) são (MM = 58,44 g/mol):`,o:[r`0,877% m/v, conforme`,r`0,0701% m/v, não conforme`,r`1,75% m/v, não conforme`,r`0,532% m/v, não conforme`],k:"A",res:P(r`Diluído: $C_{dil}=\frac{0{,}01000\times12{,}00}{10{,}00}=0{,}01200$ mol/L (Ag⁺ : Cl⁻ = 1 : 1).`,r`Fator de diluição: $\frac{250{,}0}{20{,}00}=12{,}5$, logo $C=0{,}01200\times12{,}5=0{,}1500$ mol/L.`,r`% m/v: $0{,}1500\times58{,}44=8{,}77$ g/L $=0{,}877$% m/v.`,r`Faixa: 0,85 ≤ 0,877 ≤ 0,95, conforme (erro de −2,6%).`,r`<i>Armadilha:</i> usar a massa do Cl (35,45) dá 0,532%.`)},
+    {b:"sim",g:"b",t:8,s:r`Pesou-se 4,0000 g de leite de magnésia, dissolveu-se em HCl e avolumou-se a 250,00 mL. Uma alíquota de 10,00 mL consumiu 20,00 mL de EDTA 0,01000 mol/L. Sabendo que 15 mL da suspensão pesam 15,700 g e que o rótulo declara 1200 mg de Mg(OH)₂ em 15 mL (MM = 58,30 g/mol), a massa em 15 mL e o erro relativo são:`,o:[r`45,8 mg e −96%`,r`1144 mg e −4,7%`,r`1093 mg e −8,9%`,r`477 mg e −60%`],k:"B",res:P(r`$n_{Mg}=0{,}01000\times0{,}02000=2{,}000\times10^{-4}$ mol (1 : 1).`,r`Na alíquota: $2{,}000\times10^{-4}\times58{,}30=11{,}66$ mg; no balão: $\times25=0{,}2915$ g.`,r`Fração na amostra: $\frac{0{,}2915}{4{,}0000}=0{,}07288$ (7,29% m/m).`,r`Em 15 mL, que pesam 15,700 g: $0{,}07288\times15{,}700=1{,}144$ g $=1144$ mg.`,r`Erro: $\frac{1144-1200}{1200}\times100=-4{,}7$%.`,r`<i>Armadilha:</i> usar 15 g em vez de 15,700 g dá 1093 mg.`)},
+    {b:"sim",g:"b",t:9,s:r`No método de Mohr, o aluno esqueceu o NaHCO₃ e o meio ficou com pH < 6,5. O teor de cloreto calculado tende a ficar:`,o:[r`subestimado, porque o AgCl se dissolve em meio ácido`,r`inalterado, porque o pH não afeta o AgCl`,r`superestimado (ou inviabilizado), porque o cromato vira dicromato e o ponto final atrasa`,r`subestimado, porque a prata precipita como Ag₂O`],k:"C",res:P(r`Em pH < 6,5: 2 CrO₄²⁻ + 2 H⁺ → Cr₂O₇²⁻ + H₂O. Sobra pouco cromato livre.`,r`O dicromato não forma o precipitado vermelho com Ag⁺, então a viragem atrasa (ou não aparece).`,r`Gasta-se AgNO₃ a mais até ver o ponto final: o cloreto calculado fica <b>superestimado</b> (ou a análise é inviabilizada).`,r`Ag₂O é o problema do pH > 10, não do meio ácido.`)},
+
+    /* ---------------- PROVA C ---------------- */
+    {b:"sim",g:"c",t:0,s:r`Dissolveu-se 0,6700 g de Na₂C₂O₄ (MM = 134,0 g/mol) em 100,00 mL. Alíquotas de 10,00 mL consumiram, em média, 10,05 mL de KMnO₄; o ensaio em branco consumiu 0,05 mL. A concentração do KMnO₄ é:`,o:[r`0,01990 mol/L`,r`0,1250 mol/L`,r`0,05000 mol/L`,r`0,02000 mol/L`],k:"D",res:P(r`Oxalato em mol/L: $\frac{0{,}6700}{134{,}0\times0{,}1000}=0{,}05000$ mol/L.`,r`Volume líquido de KMnO₄: $10{,}05-0{,}05=10{,}00$ mL.`,r`$5\,C_{KMnO_4}V_{KMnO_4}=2\,C_{ox}V_{ox}$ (2 MnO₄⁻ : 5 C₂O₄²⁻).`,r`$C_{KMnO_4}=\frac{2\times0{,}05000\times10{,}00}{5\times10{,}00}=0{,}02000$ mol/L.`,r`<i>Armadilha:</i> sem descontar o branco dá 0,01990; inverter 2 e 5 dá 0,1250.`)},
+    {b:"sim",g:"c",t:0,s:r`Na padronização do KSCN, 10,00 mL de AgNO₃ 0,01000 mol/L, em HNO₃ com Fe³⁺, consumiram 12,50 mL de KSCN. A concentração do KSCN é:`,o:[r`0,008000 mol/L`,r`0,01250 mol/L`,r`0,01600 mol/L`,r`0,004000 mol/L`],k:"A",res:P(r`Ag⁺ + SCN⁻ → AgSCN (1 : 1): $n_{SCN}=n_{Ag}$.`,r`Mol de prata: $0{,}01000\times10{,}00=0{,}1000$ mmol.`,r`$C_{KSCN}=\frac{0{,}1000}{12{,}50}=0{,}008000$ mol/L.`,r`<i>Armadilha:</i> trocar os volumes dá 0,01250.`)},
+    {b:"sim",g:"c",t:1,s:r`5,00 mL de água oxigenada foram diluídos a 100,0 mL. Uma alíquota de 20,00 mL, em H₂SO₄, consumiu 18,00 mL de KMnO₄ 0,02000 mol/L. A concentração de H₂O₂ na amostra original, em g/100 mL, é (MM = 34,02 g/mol):`,o:[r`0,490 g/100 mL`,r`0,153 g/100 mL`,r`3,06 g/100 mL`,r`1,22 g/100 mL`],k:"C",res:P(r`$n_{H_2O_2}=\frac52\,n_{MnO_4^-}$.`,r`KMnO₄: $0{,}02000\times0{,}01800=3{,}600\times10^{-4}$ mol.`,r`H₂O₂ na alíquota: $\frac52\times3{,}600\times10^{-4}=9{,}000\times10^{-4}$ mol, em 20,00 mL: $C_{dil}=0{,}04500$ mol/L.`,r`Fator de diluição: $\frac{100{,}0}{5{,}00}=20$, logo $C=0{,}9000$ mol/L.`,r`g/100 mL: $0{,}9000\times34{,}02=30{,}62$ g/L $=3{,}06$ g/100 mL.`,r`<i>Armadilha:</i> inverter para 2/5 dá 0,490; esquecer o fd dá 0,153.`)},
+    {b:"sim",g:"c",t:3,s:r`Um soro (rótulo 0,90% m/v) foi diluído 20 vezes. A 10,00 mL do soro diluído adicionaram-se HNO₃, 20,00 mL de AgNO₃ 0,01000 mol/L, óleo de soja e Fe³⁺; o retorno gastou 12,60 mL de KSCN 0,01000 mol/L. O teor de NaCl e o erro relativo são (MM = 58,44 g/mol):`,o:[r`3,81% m/v e +323%`,r`0,865% m/v e −3,9%`,r`0,0432% m/v e −95%`,r`0,432% m/v e −52%`],k:"B",res:P(r`$n_{Cl}=n_{Ag,adic}-n_{SCN}$.`,r`Prata: $0{,}01000\times20{,}00=0{,}2000$ mmol; excesso: $0{,}01000\times12{,}60=0{,}1260$ mmol.`,r`Cloreto: $0{,}0740$ mmol em 10,00 mL, $C_{dil}=0{,}00740$ mol/L.`,r`Soro: $0{,}00740\times20=0{,}1480$ mol/L $\times58{,}44=8{,}65$ g/L $=0{,}865$% m/v.`,r`Erro: $\frac{0{,}865-0{,}90}{0{,}90}\times100=-3{,}9$%.`)},
+    {b:"sim",g:"c",t:2,s:r`Na permanganometria, o ácido usado é o H₂SO₄, e não HNO₃ nem HCl concentrado, porque:`,o:[r`o H₂SO₄ é o único ácido que dissolve o KMnO₄`,r`o HNO₃ e o HCl tornariam o KMnO₄ padrão primário`,r`o H₂SO₄ catalisa a reação com o oxalato`,r`o sulfato é indiferente; o HNO₃ é oxidante e compete, e o MnO₄⁻ oxida Cl⁻ (> 1 mol/L) a Cl₂, gastando titulante`],k:"D",res:P(r`O ácido precisa fornecer H⁺ sem reagir com o MnO₄⁻.`,r`H₂SO₄: o sulfato é indiferente, não é oxidado nem oxida.`,r`HNO₃: é oxidante e competiria com o permanganato.`,r`HCl: com Cl⁻ > 1 mol/L, o MnO₄⁻ oxida Cl⁻ a Cl₂ e gasta titulante a mais.`)},
+    {b:"sim",g:"c",t:4,s:r`No método de Mohr, não se adiciona água destilada ao erlenmeyer na bancada porque:`,o:[r`a diluição do indicador atrasaria a formação visível do Ag₂CrO₄ e prejudicaria o ponto final`,r`a água destilada contém cloreto`,r`a água hidrolisa o AgNO₃`,r`a água tornaria o pH ácido`],k:"A",res:P(r`O ponto final do Mohr depende de atingir o Kps do Ag₂CrO₄: $[Ag^+]^2[CrO_4^{2-}]=K_{ps}$.`,r`Água extra dilui o cromato; com menos CrO₄²⁻, é preciso mais Ag⁺ em excesso para o precipitado aparecer.`,r`O ponto final atrasa e fica menos visível. Por isso apenas se escorre o erlenmeyer, sem acrescentar água.`)},
+    {b:"sim",g:"c",t:4,s:r`No método de Volhard, os 20,00 mL de AgNO₃ adicionados à amostra devem ser medidos com pipeta volumétrica ou bureta, nunca com proveta, porque:`,o:[r`a proveta contamina a solução com cloreto`,r`o AgNO₃ ataca o vidro da proveta`,r`esse volume entra inteiro no balanço n(Cl⁻) = n(Ag⁺) − n(SCN⁻), e seu erro passa direto ao resultado`,r`o excesso de AgNO₃ não participa do cálculo`],k:"C",res:P(r`No retorno, $n_{Cl}=C_{Ag}V_{Ag}-C_{SCN}V_{SCN}$.`,r`O volume de AgNO₃ adicionado entra direto nessa conta, como um volume de bureta.`,r`A proveta tem erro grande; esse erro passaria inteiro para o teor. Por isso pipeta volumétrica ou bureta.`)},
+    {b:"sim",g:"c",t:5,s:r`Sobre o EDTA, a afirmação correta é:`,o:[r`é bidentado e reage 1 : 2 com cátions bivalentes`,r`é hexadentado, reage 1 : 1 com qualquer cátion e usa-se o sal dissódico porque o ácido livre H₄Y é pouco solúvel em água`,r`é padrão primário na forma de ácido livre`,r`sua estequiometria depende da carga do metal`],k:"B",res:P(r`Hexadentado: 6 ligações com o metal (4 O dos carboxilatos e 2 N).`,r`Reage 1 : 1 com qualquer cátion, seja M⁺, M²⁺ ou M³⁺.`,r`O ácido livre H₄Y é pouco solúvel em água; usa-se o sal Na₂H₂Y·2H₂O, que ainda assim é padronizado com CaCO₃.`)},
+    {b:"sim",g:"c",t:6,s:r`Julgue: (I) No Volhard, o pH deve ser ácido. (II) A padronização do KMnO₄ é feita em temperatura ambiente. (III) No Mohr, o ponto final é a formação de Ag₂CrO₄ vermelho-tijolo. (IV) O Fe³⁺ do Volhard forma o complexo [Fe(SCN)]²⁺ vermelho.`,o:[r`V, F, V, V`,r`V, V, V, V`,r`F, F, V, V`,r`V, F, V, F`],k:"A",res:P(r`I: V. Volhard é em meio de HNO₃.`,r`II: F. A padronização do KMnO₄ é a quente (abaixo de 70 °C).`,r`III: V. Ponto final do Mohr: Ag₂CrO₄ vermelho-tijolo.`,r`IV: V. Fe³⁺ + SCN⁻ → [Fe(SCN)]²⁺ vermelho.`,r`Sequência: V, F, V, V.`)},
+    {b:"sim",g:"c",t:7,s:r`Um soro (rótulo 0,90% m/v) foi diluído 10 vezes. Uma alíquota de 10,00 mL gastou 14,80 mL de AgNO₃ 0,01020 mol/L pelo método de Mohr. O teor de NaCl e o erro relativo são (MM = 58,44 g/mol):`,o:[r`0,0882% m/v e −90%`,r`0,882% m/v e −2,0%`,r`1,76% m/v e +96%`,r`0,535% m/v e −41%`],k:"B",res:P(r`Diluído: $C_{dil}=\frac{0{,}01020\times14{,}80}{10{,}00}=0{,}01510$ mol/L (1 : 1).`,r`Soro ($fd=10$): $0{,}1510$ mol/L.`,r`% m/v: $0{,}1510\times58{,}44=8{,}82$ g/L $=0{,}882$% m/v.`,r`Erro: $\frac{0{,}882-0{,}90}{0{,}90}\times100=-2{,}0$%.`)},
+    {b:"sim",g:"c",t:8,s:r`Pesou-se 7,5000 g de leite de magnésia, dissolveu-se em HCl 6,0 mol/L e avolumou-se a 500,00 mL. Uma alíquota de 10,00 mL consumiu 18,00 mL de EDTA 0,01000 mol/L. O teor de Mg(OH)₂ (MM = 58,30 g/mol) é:`,o:[r`3,50% m/m`,r`2,92% m/m`,r`0,140% m/m`,r`7,00% m/m`],k:"D",res:P(r`$n_{Mg}=0{,}01000\times0{,}01800=1{,}800\times10^{-4}$ mol (1 : 1).`,r`Na alíquota: $1{,}800\times10^{-4}\times58{,}30=10{,}49$ mg.`,r`No balão de 500,00 mL (500 ÷ 10 = 50 alíquotas): $10{,}49\times50=524{,}7$ mg $=0{,}5247$ g.`,r`Teor: $\frac{0{,}5247}{7{,}5000}\times100=7{,}00$% m/m.`,r`<i>Armadilha:</i> usar ×25 (hábito do balão de 250 mL) dá 3,50%.`)},
+    {b:"sim",g:"c",t:9,s:r`Na titulação de Mg²⁺ com EDTA, o aluno esqueceu de adicionar o tampão pH 10. O resultado é:`,o:[r`superestimado, porque o NET consome EDTA`,r`inalterado, porque a estequiometria continua 1 : 1`,r`subestimado, porque o Mg(OH)₂ precipita`,r`complexação incompleta ou inviabilizada, porque os H⁺ liberados impedem a forma Y⁴⁻`],k:"D",res:P(r`Mg²⁺ + H₂Y²⁻ → MgY²⁻ + 2 H⁺: a titulação libera ácido.`,r`Sem tampão o pH cai e o EDTA fica protonado, sem forma Y⁴⁻ suficiente.`,r`O complexo MgY²⁻ não se forma por completo: complexação incompleta ou inviabilizada.`)},
+
+    /* ---------------- P2 2026-2 ---------------- */
+    {b:"ant",g:"p26",t:1,rot:"P2 2026-2, Q1a",s:r`Uma alíquota de 10,00 mL de uma amostra de água oxigenada foi diluída com água até 200,0 mL. A seguir, titulou-se 25,00 mL desta solução diluída com KMnO₄ 0,05234 mol/L até que uma coloração levemente rosada persistisse, gastando-se 19,10 mL de KMnO₄. A concentração em g/100 mL de peróxido [de hidrogênio] é (MM H₂O₂ = 34,0 g/mol):`,o:[r`1,09 g/100 mL`,r`0,340 g/100 mL`,r`6,80 g/100 mL`,r`2,72 g/100 mL`],k:"C",res:P(r`Reação: 2 MnO₄⁻ + 5 H₂O₂ + 6 H⁺ → 2 Mn²⁺ + 5 O₂ + 8 H₂O.`,r`KMnO₄ gasto: $0{,}05234\times0{,}01910=9{,}997\times10^{-4}$ mol.`,r`H₂O₂ na alíquota: $\frac52\times9{,}997\times10^{-4}=2{,}499\times10^{-3}$ mol, em 25,00 mL: $C_{dil}=0{,}09997$ mol/L.`,r`Fator de diluição: $\frac{200{,}0}{10{,}00}=20$, logo $C=1{,}999$ mol/L.`,r`g/100 mL: $1{,}999\times34{,}0=67{,}98$ g/L $=6{,}80$ g/100 mL (≈ 22 volumes).`,r`O enunciado original é discursivo; as alternativas foram criadas.`)},
+    {b:"ant",g:"p26",t:2,rot:"P2 2026-2, Q1b",s:r`Na determinação de H₂O₂ com KMnO₄ (questão anterior), o mecanismo de detecção visual do ponto final é:`,o:[r`o KMnO₄ é autoindicador: enquanto há H₂O₂, o MnO₄⁻ violeta vira Mn²⁺ incolor; a primeira gota em excesso deixa a solução rosa persistente`,r`o amido forma complexo azul com o excesso de MnO₄⁻`,r`o MnO₂ marrom formado no ponto de equivalência indica o fim`,r`a solução passa de rosa para incolor quando o H₂O₂ acaba`],k:"A",res:P(r`O KMnO₄ é autoindicador: dispensa indicador externo.`,r`Antes do ponto de equivalência cada gota de MnO₄⁻ (violeta) vira Mn²⁺ (quase incolor): a solução fica incolor.`,r`Acabado o H₂O₂, a primeira gota em excesso não reage e deixa a solução rosa clara.`,r`O critério é a cor persistir cerca de 30 s. O enunciado original é discursivo; as alternativas foram criadas.`)},
+    {b:"ant",g:"p26",t:6,rot:"P2 2026-2, Q2",s:r`Verdadeiro ou falso: ( ) No método de Mohr é necessária a adição de óleo de soja para realizar a titulação. ( ) A padronização do KMnO₄ é realizada em temperatura ambiente. ( ) No método de Volhard o pH da solução deve ser ácido. ( ) Nas titulações complexométricas com EDTA o amido é utilizado como indicador.`,o:[r`F, F, V, V`,r`F, F, V, F`,r`V, F, V, F`,r`F, V, V, F`],k:"B",res:P(r`1º: F. Óleo de soja é do Volhard.`,r`2º: F. A padronização com oxalato é a quente (60 a 70 °C).`,r`3º: V. Volhard é em meio de HNO₃, para o Fe³⁺ não hidrolisar.`,r`4º: F. EDTA usa NET; amido é de iodometria.`,r`Sequência: F, F, V, F.`)},
+    {b:"ant",g:"p26",t:3,rot:"P2 2026-2, Q3",s:r`Uma massa de 1,9029 g de sal de cozinha foi dissolvida em 500,0 mL de água destilada. Uma alíquota de 25,00 mL foi transferida para erlenmeyer, sendo adicionados 10,00 mL de nitrato de prata 0,5348 mol/L, 3 mL de ácido nítrico, 1 mL de alúmen férrico e, em seguida, titulada com 20,10 mL de solução padrão de "tiossulfato" [tiocianato] de sódio 0,1120 mol/L. O teor de Cl em % m/m no produto comercial é (Cl = 36,50 g/mol):`,o:[r`291,5% m/m`,r`5,94% m/m`,r`190,2% m/m`,r`118,8% m/m (passa de 100%: há erro nos dados; com balão de 250,0 mL daria 59,40%)`],k:"D",res:P(r`Método de Volhard: $n_{Cl}=n_{Ag,adic}-n_{SCN}$ (o "tiossulfato" do enunciado só funciona como tiocianato).`,r`Prata: $0{,}5348\times10{,}00=5{,}348$ mmol; excesso: $0{,}1120\times20{,}10=2{,}251$ mmol.`,r`Cloreto na alíquota: $5{,}348-2{,}251=3{,}097$ mmol.`,r`No balão de 500,0 mL ($fd=20$): $3{,}097\times20=61{,}94$ mmol; massa $=0{,}06194\times36{,}50=2{,}261$ g.`,r`Teor: $\frac{2{,}261}{1{,}9029}\times100=118{,}8$%, mais que 100%: os dados têm erro. Com balão de 250,0 mL ($fd=10$) daria 59,40%, coerente com NaCl (60,7% de Cl).`)},
+    {b:"ant",g:"p26",t:0,rot:"P2 2026-2, Q4",s:r`Para padronização [do tiossulfato] foram pesados 0,1251 g de iodato de potássio e transferidos para o erlenmeyer, juntamente com 5 mL de KI 10% (m/v), 5 mL de H₂SO₄ 5% (m/v) e 20 gotas de amido, gastando 23,00 mL de tiossulfato de sódio. Dados: IO₃⁻ + 5 I⁻ + 6 H⁺ → 3 I₂ + 3 H₂O e 3 I₂ + 6 S₂O₃²⁻ → 6 I⁻ + 3 S₄O₆²⁻; MM KIO₃ = 214,0 g/mol. A concentração de Na₂S₂O₃ é:`,o:[r`0,1525 mol/L`,r`0,02542 mol/L`,r`0,07626 mol/L`,r`0,05084 mol/L`],k:"A",res:P(r`Juntando as reações: 1 IO₃⁻ → 3 I₂ → 6 S₂O₃²⁻, logo $n_{S_2O_3^{2-}}=6\,n_{KIO_3}$.`,r`Iodato: $\frac{0{,}1251}{214{,}0}=5{,}846\times10^{-4}$ mol.`,r`Tiossulfato: $6\times5{,}846\times10^{-4}=3{,}507\times10^{-3}$ mol.`,r`Concentração: $\frac{3{,}507\times10^{-3}}{0{,}02300}=0{,}1525$ mol/L.`)},
+    {b:"ant",g:"p26",t:0,rot:"P2 2026-2, Q5",s:r`Na padronização do EDTA: 25,00 mL de CaCO₃ 1,3424 g/L, 10,0 mL de tampão pH 10, uma pitada de negro de eriocromo e titulação com 32,00 mL de EDTA. Qual a concentração (g/L) de EDTA? Dados: Ca 40,08; C 12,00; O 15,99 g/mol; MM EDTA 372,24 g/mol.`,o:[r`6,393 g/L`,r`3,902 g/L`,r`1,049 g/L`,r`0,01048 g/L`],k:"B",res:P(r`MM do CaCO₃: $40{,}08+12{,}00+3\times15{,}99=100{,}05$ g/mol.`,r`CaCO₃ em mol/L: $\frac{1{,}3424}{100{,}05}=0{,}013417$ mol/L.`,r`Mol de Ca²⁺: $0{,}013417\times0{,}02500=3{,}354\times10^{-4}$ mol.`,r`EDTA (1 : 1): $\frac{3{,}354\times10^{-4}}{0{,}03200}=0{,}01048$ mol/L.`,r`Em g/L: $0{,}01048\times372{,}24=3{,}902$ g/L.`)}
+  ]
+};
+/* =================== FIM DOS DADOS: o motor vem abaixo =================== */
+</script>
+<script>window.MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]]},svg:{fontCache:"global"},startup:{typeset:false}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const L="ABCDEFG";
+const seen={};
+/* o id vem do conteúdo, não da posição: inserir ou reordenar questões não move as marcações salvas */
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const Q=PROVA.questoes.map(q=>{const base=[q.b,q.g,hash(JSON.stringify([q.s,q.o]))].join("-");seen[base]=(seen[base]||0)+1;return{...q,id:base+"-"+seen[base]}});
+
+/* conferência dos dados: erro de digitação aparece na tela em vez de virar gabarito errado */
+const errs=[];
+Q.forEach(q=>{
+  const w=q.rot||q.id,b=PROVA.bancos.find(x=>x.id===q.b);
+  if(!b)errs.push(w+": banco inexistente");else if(!b.grupos.some(g=>g[0]===q.g))errs.push(w+": grupo inexistente");
+  if(!Number.isInteger(q.t)||!PROVA.tipos[q.t])errs.push(w+": tipo inexistente");
+  if(!Array.isArray(q.o)||q.o.length<2||q.o.length>6)errs.push(w+": use de 2 a 6 alternativas");
+  else{if(L.indexOf(q.k)<0||L.indexOf(q.k)>=q.o.length||q.k.length!==1)errs.push(w+": gabarito fora das alternativas");
+    if(new Set(q.o).size!==q.o.length)errs.push(w+": alternativas repetidas")}
+});
+const resOk=[],resT=new Set();
+const noOk=n=>Array.isArray(n)&&(Array.isArray(n[0])?n.every(noOk):typeof n[0]==="string");
+(PROVA.resolucoes||[]).forEach((x,i)=>{
+  const w="Resolução "+(i+1),e=[];
+  if(!Number.isInteger(x.t)||!PROVA.tipos[x.t])e.push("tipo inexistente");else if(resT.has(x.t))e.push("já existe resolução para o tipo "+(x.t+1));
+  if(!Array.isArray(x.ops)||x.ops.length<2||x.ops.length>6)e.push("use de 2 a 6 alternativas em ops");
+  else{if(!x.k||x.k.length!==1||!L.slice(0,x.ops.length).includes(x.k))e.push("gabarito fora das alternativas");
+    if(new Set(x.ops).size!==x.ops.length)e.push("alternativas repetidas");
+    if(!Array.isArray(x.alts)||x.alts.length!==x.ops.length)e.push("alts precisa de um item por alternativa")}
+  if(!x.enun||!x.como||!x.estr||!Array.isArray(x.pergs)||!Array.isArray(x.passos))e.push("faltam campos (enun, como, estr, pergs, passos)");
+  if(Array.isArray(x.pergs)&&!x.pergs.every(p=>Array.isArray(p)&&p.length===2))e.push("cada item de pergs é [pergunta, resposta]");
+  if(Array.isArray(x.passos)&&!x.passos.every(p=>Array.isArray(p)&&p.slice(1).every(noOk)))e.push("cada item de passos é [rótulo, nó, nó...]");
+  if(e.length)errs.push(...e.map(m=>w+": "+m));else{resT.add(x.t);resOk.push(x)}
+});
+if(errs.length){$("errors").hidden=false;$("errors").innerHTML="<b>Erros nos dados:</b><br>"+errs.join("<br>")}
+
+const KEY="simulado:"+PROVA.id;
+let st={b:PROVA.bancos[0].id,g:{},filter:[],ans:{},shown:{},graded:false,onlyWrong:false};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.ans)Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const RS=resOk.map(x=>({...x,id:"res-"+x.t})).sort((a,b)=>a.t-b.t);
+const BANKS=PROVA.bancos.concat(RS.length?[{id:"res",nome:"Resoluções",titulo:PROVA.tituloResolucoes||"Resoluções comentadas",dica:"Uma questão nova de cada tipo, resolvida passo a passo e comentada.",grupos:[["*","Todas"]]}]:[]);
+const bank=()=>BANKS.find(b=>b.id===st.b)||BANKS[0];
+const solving=()=>bank().id==="res";
+const group=()=>{const gs=bank().grupos,g=st.g[bank().id];return gs.some(x=>x[0]===g)||(g==="*"&&gs.length>1)?g:gs[0][0]};
+st.filter=st.filter.filter(t=>PROVA.tipos[t]);
+const inGroup=()=>Q.filter(q=>Array.isArray(q.o)&&q.b===bank().id&&(group()==="*"||q.g===group()));
+const selected=()=>inGroup().filter(q=>!st.filter.length||st.filter.includes(q.t));
+const right=q=>st.ans[q.id]===q.k&&!st.shown[q.id];
+const shownQs=()=>selected().filter(q=>!(st.graded&&st.onlyWrong&&right(q)));
+
+/* desfazer: guarda as marcações antes de qualquer ação que apaga */
+let backup=null;
+function wipe(qs){if(!qs.some(q=>st.ans[q.id]||st.shown[q.id]))return; /* nada a apagar: preserva o desfazer anterior */
+  backup=qs.filter(q=>st.ans[q.id]||st.shown[q.id]).map(q=>({id:q.id,ans:st.ans[q.id],shown:st.shown[q.id]}));
+  qs.forEach(q=>{delete st.ans[q.id];delete st.shown[q.id]});$("undo").disabled=false}
+
+/* LaTeX: compõe só o que ainda tem a classe "tex", em lotes pequenos, para o clique responder na hora */
+let composing=false;
+async function typeset(){
+  const mj=window.MathJax;if(composing||!(mj&&mj.startup&&mj.startup.promise))return;
+  composing=true;
+  try{
+    await mj.startup.promise;document.body.classList.add("mj");
+    let lote;
+    while((lote=nextLot()).length){
+      const dentro=lote.flatMap(e=>[...e.querySelectorAll(".tex")]); /* compostos junto com o pai */
+      await mj.typesetPromise(lote);mj.typesetClear(lote);
+      lote.concat(dentro).forEach(e=>e.classList.remove("tex"));
+      await new Promise(ok=>setTimeout(ok,0));
+    }
+  }catch(e){document.body.classList.remove("mj")}
+  composing=false;
+}
+
+/* o lote se mede pelo tamanho do conteúdo: uma resolução inteira vale um lote. Painel fechado fica por último */
+function nextLot(){
+  const els=[...document.querySelectorAll(".tex")].filter(e=>!e.parentElement.closest(".tex")),p=els.indexOf($("panel"));
+  if(p>=0&&$("panel").hidden)els.push(...els.splice(p,1));
+  const lot=[];let size=0;
+  for(const e of els){lot.push(e);size+=e.innerHTML.length;if(size>2500||lot.length>=6)break}
+  return lot;
+}
+/* com a página parada, compõe as resoluções fora da tela, para a aba abrir pronta */
+function warm(){
+  const box=document.createElement("div");box.setAttribute("aria-hidden","true");
+  box.style.cssText=`position:absolute;left:-10000px;top:0;height:0;overflow:hidden;visibility:hidden;width:${$("main").clientWidth}px`;
+  box.append(...RS.map(solution).filter(el=>!el.isConnected));
+  document.body.append(box);typeset();
+}
+
+/* cada questão é montada e composta uma única vez; depois só muda o estado e o lugar */
+const cards={};
+function card(q){
+  if(cards[q.id])return cards[q.id];
+  const opts=PROVA.naoSei&&q.ns!==false?q.o.concat(["Não sei"]):q.o;
+  const long=q.o.some(x=>x.length>40);
+  const el=document.createElement("article");el.className="q tex";
+  el.innerHTML=`<div class="st"><b class="n">${q.rot?q.rot+".":""}</b>${q.s}</div><div class="ops${long?" col":""}">`+
+    opts.map((x,j)=>`<button class="op" data-q="${q.id}" data-l="${L[j]}"><i>(${L[j]})</i><span>${x}</span><span class="mark"></span></button>`).join("")+
+    `</div><button class="reveal" data-r="${q.id}" data-dica="A questão não conta como acerto.">Ver resposta<span class="touch"> (a questão não conta como acerto)</span></button>`;
+  return cards[q.id]=el;
+}
+function question(q,i){
+  const el=card(q),done=!!(st.graded||st.shown[q.id]),mine=st.ans[q.id];
+  if(!q.rot&&i!==undefined)el.querySelector(".n").textContent=`Questão ${i+1}.`;
+  el.querySelectorAll(".op").forEach(x=>{const l=x.dataset.l,key=done&&l===q.k,wrong=done&&mine===l&&l!==q.k;
+    x.classList.toggle("sel",mine===l);x.classList.toggle("key",key);x.classList.toggle("wrong",wrong);
+    x.setAttribute("aria-pressed",mine===l);x.disabled=done;
+    x.lastElementChild.textContent=wrong?"✗ sua":key?"✓ certa":""});
+  el.querySelector(".reveal").hidden=done;
+  if(done){if(!el.val){el.val=document.createElement("div");el.val.className="val tex";el.val.innerHTML=`Resposta: <b>${q.k}</b>. ${q.res||""}`}el.append(el.val)}
+  else if(el.val)el.val.remove();
+  return el;
+}
+
+/* aba Resoluções: uma questão resolvida por tipo, no formato dos blocos 2.0 */
+const solved={};
+const exams=t=>new Set(Q.filter(q=>q.b==="ant"&&q.t===t).map(q=>q.g)).size;
+const node=n=>Array.isArray(n[0])?`<div class="nrow">${n.map(node).join("")}</div>`:`<div class="node ${n[0]}"><div class="t">${n[1]}</div>${n[2]?`<div class="s">${n[2]}</div>`:""}</div>`;
+const arrow='<div class="ar"></div>';
+function solution(x){
+  if(solved[x.id])return solved[x.id];
+  const n=exams(x.t),k=L.indexOf(x.k),col=inner=>`<div class="g4 down">${x.ops.map((_,j)=>j===k?inner:"<div></div>").join("")}</div>`;
+  const el=document.createElement("article");el.className="rbox tex";
+  el.innerHTML=`<div class="hd">Exercício resolvido · ${x.origem||"[Criada]"}${n?` · tipo presente em ${n} ${n>1?"provas":"prova"}`:""}</div><div class="bd" style="--n:${x.ops.length}">`+
+    `<p><b>Como reconhecer.</b> ${x.como} <b>Estratégia.</b> ${x.estr}</p>`+
+    `<div class="enun"><b>Enunciado.</b> ${x.enun}<div class="alts${x.ops.some(o=>o.length>40)?" col":""}">${x.ops.map((o,j)=>`<span><b>(${L[j]})</b> ${o}</span>`).join("")}</div></div>`+
+    `<div class="lbl">RACIOCÍNIO PARA ESSE TIPO DE QUESTÃO</div><div class="enun">${x.pergs.map(([p,a],j)=>`<p><b>Pergunta ${j===x.pergs.length-1?"final":j+1}: ${p}</b> ${a}</p>`).join("")}</div>`+
+    `<div class="lbl">EVOLUÇÃO DAS CONTAS</div><div class="dk">${x.passos.map(([rot,...ns])=>`<div class="plbl">${rot}</div>${ns.map(node).join(arrow)}`).join(arrow)}`+
+    `<div class="plbl">AS ALTERNATIVAS</div><div class="g4">${x.ops.map((o,j)=>node([j===k?"ng":"nr",`(${L[j]}) ${o}`,x.alts[j]])).join("")}</div>`+
+    col(arrow)+col(node(["ng",`Resposta: (${x.k})`]))+`<div class="solo">${arrow}${node(["ng",`Resposta: (${x.k})`])}</div></div></div>`;
+  return solved[x.id]=el;
+}
+const legend='<div class="dk key"><div class="nrow"><div class="node nn"><div class="t">Passo</div></div><div class="node no"><div class="t">Dado</div></div><div class="node nbl"><div class="t">Conta</div></div><div class="node ng"><div class="t">Resultado</div></div><div class="node nr"><div class="t">Armadilha</div></div></div></div>';
+
+function listOfTypes(rows){
+  const n=rows.length,c=Math.max(2,Math.ceil(n/8));
+  return `<div class="list" style="--c:${c};--r:${Math.ceil(n/c)||1};--r2:${Math.ceil(n/2)||1}">${rows.join("")}</div>`;
+}
+
+function label(){$("tipos").textContent=(st.filter.length?`Filtros (${st.filter.length}) `:"Filtros ")+($("panel").hidden?"▾":"▴")}
+
+function render(){
+  const b=bank(),res=solving(),all=res?RS:inGroup(),qs=res?RS.filter(x=>!st.filter.length||st.filter.includes(x.t)):shownQs();
+  $("grupos").hidden=res;
+  document.querySelectorAll(".tools").forEach(x=>x.hidden=res);document.querySelector(".end").hidden=res;
+  $("bancos").hidden=BANKS.length<2;
+  $("bancos").innerHTML=BANKS.map(x=>`<button data-k="${x.id}" aria-pressed="${x.id===b.id}"${x.dica?` data-dica="${x.dica.replace(/"/g,"&quot;")}"`:""}>${x.nome}</button>`).join("");
+  $("bdica").textContent=b.dica||"";
+  // o título acompanha a aba
+  const nomeAba=b.titulo||(b===BANKS[0]?PROVA.titulo:b.nome);
+  $("titulo").textContent=nomeAba;document.title=nomeAba+" ("+PROVA.disciplina+")";
+  $("grupos").innerHTML=b.grupos.concat(b.grupos.length>1?[["*","Todas"]]:[]).map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===group()}">${n}</button>`).join("");
+  label();
+  fill($("panel"),`<p class="hint touch">${$("tipos").dataset.dica}</p>`+
+    listOfTypes(PROVA.tipos.map((name,t)=>{const g=all.filter(q=>q.t===t);if(!g.length)return"";return `<div class="row"><label><input type="checkbox" data-t="${t}" aria-label="Filtrar ${name}"${st.filter.includes(t)?" checked":""}></label><a href="#tipo-${t}" data-go="${t}">${t+1}. ${name}</a><span data-count="${t}"></span></div>`}).filter(Boolean))+(st.filter.length?'<button class="reveal" id="clearf">Mostrar todos os tipos</button>':""));
+  let i=0;
+  const secs=PROVA.tipos.map((name,t)=>{const g=qs.filter(q=>q.t===t);if(!g.length)return null;
+    const s=document.createElement("section");s.className="tipo";s.id="tipo-"+t;
+    s.innerHTML=`<h2${name.includes("$")?' class="tex"':""}>Tipo ${t+1}: ${name}</h2>`;
+    s.append(...g.map(q=>res?solution(q):question(q,i++)));return s}).filter(Boolean);
+  if(res&&secs.length){const k=document.createElement("div");k.innerHTML=legend;secs.unshift(k.firstElementChild)}
+  if(secs.length)$("main").replaceChildren(...secs);
+  else $("main").innerHTML=`<p>${st.graded&&st.onlyWrong?"Nenhuma questão errada nesta seleção.":"Nenhuma questão nesta seleção. Desmarque algum em Filtros."}</p>`;
+  results();tally();typeset();
+}
+/* só redesenha o painel e o resultado quando o texto muda */
+const drawn=new WeakMap();
+function fill(el,html){if(drawn.get(el)===html)return;drawn.set(el,html);el.innerHTML=html;el.classList.add("tex")}
+
+function results(){
+  const el=$("result");el.hidden=!st.graded;if(!st.graded)return;
+  const qs=selected(),ok=qs.filter(right).length;
+  const weak=PROVA.tipos.map((name,t)=>{const g=qs.filter(q=>q.t===t);return{t,name,n:g.length,ok:g.filter(right).length}}).filter(x=>x.ok<x.n).sort((a,b)=>a.ok/a.n-b.ok/b.n||b.n-a.n);
+  const nota=Math.round(100*ok/(qs.length||1))/10; /* a faixa usa o mesmo valor que aparece na tela */
+  el.dataset.faixa=nota<4?"baixa":nota<6?"media":nota<8?"boa":"otima";
+  fill(el,`<h2>Nota: ${nota.toFixed(1).replace(".",",")} ${ok}/${qs.length} certos</h2><div class="in">`+
+    (weak.length?`<b>O que revisar, do pior para o melhor</b>`+weak.map(x=>`<div class="weak"><span>${x.t+1}. ${x.name} (${x.ok}/${x.n})</span><button class="btn" data-train="${x.t}">Refazer este tipo</button></div>`).join("")+`<p><button class="btn go" id="onlyw">${st.onlyWrong?"Ver todas":"Ver só as erradas"}</button></p>`:"<b>Tudo certo nesta seleção.</b>")+`</div>`);
+}
+
+function tally(){
+  const qs=selected(),n=qs.filter(q=>st.ans[q.id]||st.shown[q.id]).length;
+  /* a barra enche e muda de cor; completa, ela dá lugar ao botão Corrigir */
+  const total=qs.length,pct=total?100*n/total:0,full=total>0&&n===total,p=$("prog");
+  p.firstElementChild.style.width=pct+"%";
+  p.dataset.faixa=pct<25?"baixa":pct<50?"media":pct<75?"boa":"otima";
+  p.setAttribute("aria-valuemax",total);p.setAttribute("aria-valuenow",n);
+  p.hidden=st.graded||full;
+  $("grade").hidden=st.graded||!full;
+  $("back").hidden=!st.graded;
+  $("topo").querySelectorAll("[data-act]").forEach(x=>{const o=$(x.dataset.act);x.hidden=o.hidden;x.disabled=o.disabled});
+  if(solving()){p.hidden=true;$("grade").hidden=true;document.querySelectorAll("[data-count]").forEach(s=>s.textContent="");return}
+  document.querySelectorAll("[data-count]").forEach(s=>{const g=inGroup().filter(q=>q.t===+s.dataset.count),d=g.filter(q=>st.ans[q.id]||st.shown[q.id]).length;s.textContent=`${d}/${g.length}`});
+}
+
+const redraw=()=>{const y=scrollY;save();render();scrollTo(0,y)};
+const leave=()=>{st.graded=false;st.onlyWrong=false};
+
+$("main").addEventListener("click",e=>{
+  const op=e.target.closest(".op"),rv=e.target.closest("[data-r]");
+  if(op){const id=op.dataset.q;if(st.ans[id]===op.dataset.l)delete st.ans[id];else st.ans[id]=op.dataset.l;
+    op.parentNode.querySelectorAll(".op").forEach(x=>{const on=st.ans[id]===x.dataset.l;x.classList.toggle("sel",on);x.setAttribute("aria-pressed",on)});save();tally()}
+  if(rv){const id=rv.dataset.r;st.shown[id]=true;save();question(Q.find(q=>q.id===id));tally();typeset()} /* só esta questão muda */
+});
+$("bancos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.b=b.dataset.k;st.filter=[];leave();save();render()});
+$("grupos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.g[bank().id]=b.dataset.k;leave();save();render()});
+/* abrir e fechar só mostra ou esconde: redesenhar as questões refaz todo o LaTeX e trava a tela */
+const setPanel=open=>{$("panel").hidden=!open;$("tipos").setAttribute("aria-expanded",open);label()};
+$("tipos").addEventListener("click",()=>setPanel($("panel").hidden));
+/* um clique no nome ou na caixa filtra; dois cliques (ou toques) no mesmo nome levam até o tipo.
+   No nome, a caixa marca na hora e o filtro espera o intervalo do clique duplo. Pelo teclado, Enter no nome vai ao tipo.
+   O intervalo é contado aqui porque nem todo celular informa o toque duplo */
+let last={t:null,at:0},wait=0;
+function apply(){
+  clearTimeout(wait);
+  const boxes=[...$("panel").querySelectorAll("input[data-t]")],listed=boxes.map(x=>+x.dataset.t);
+  const next=st.filter.filter(t=>!listed.includes(t)).concat(boxes.filter(x=>x.checked).map(x=>+x.dataset.t));
+  if(next.length===st.filter.length&&next.every(t=>st.filter.includes(t)))return;
+  st.filter=next;leave();redraw();
+}
+$("panel").addEventListener("change",apply);
+$("panel").addEventListener("click",e=>{
+  if(e.target.id==="clearf"){clearTimeout(wait);st.filter=[];leave();redraw();return}
+  const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();
+  if(e.detail){
+    const box=a.parentNode.querySelector("input"),twice=last.t===a.dataset.go&&e.timeStamp-last.at<400;
+    box.checked=!box.checked; /* o segundo clique desfaz a marcação do primeiro */
+    last={t:twice?null:a.dataset.go,at:e.timeStamp};
+    if(!twice){clearTimeout(wait);wait=setTimeout(apply,400);return}
+  }
+  apply();
+  const drop=st.filter.length&&!st.filter.includes(+a.dataset.go),changed=drop||st.onlyWrong;
+  if(drop)st.filter=[];
+  st.onlyWrong=false;setPanel(false);if(changed){save();render()}
+  const t=$("tipo-"+a.dataset.go);if(t)t.scrollIntoView();
+});
+$("result").addEventListener("click",e=>{
+  const tr=e.target.closest("[data-train]");
+  if(tr){const t=+tr.dataset.train;st.g[bank().id]=bank().grupos.length>1?"*":bank().grupos[0][0];st.filter=[t];leave();wipe(selected());save();render();scrollTo(0,0)}
+  if(e.target.id==="onlyw"){st.onlyWrong=!st.onlyWrong;redraw()}
+});
+$("grade").addEventListener("click",()=>{st.graded=true;st.onlyWrong=false;save();render();scrollTo(0,0)});
+$("back").addEventListener("click",()=>{leave();save();render();scrollTo(0,0)});
+$("reset").addEventListener("click",()=>{wipe(selected());leave();redraw()});
+$("undo").addEventListener("click",()=>{if(!backup)return;
+  backup.forEach(x=>{if(st.ans[x.id]||st.shown[x.id])return; /* respondida de novo: a marcação nova vale */
+    if(x.ans)st.ans[x.id]=x.ans;if(x.shown)st.shown[x.id]=x.shown});backup=null;$("undo").disabled=true;redraw()});
+
+/* os botões do topo acionam os do fim da página, que guardam o estado */
+$("topo").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)$(b.dataset.act).click()});
+
+/* dica flutuante: só depois de 1,2 s com o mouse parado (ou foco pelo teclado) */
+const tip=$("tip");let tipWait=0,tipOn=null;
+function hideTip(){clearTimeout(tipWait);tip.hidden=true}
+function armTip(el){hideTip();tipOn=el;tipWait=setTimeout(()=>{if(!el.isConnected)return;tip.textContent=el.dataset.dica;tip.style.left=tip.style.top="0";tip.hidden=false;
+  const a=el.getBoundingClientRect(),t=tip.getBoundingClientRect();
+  tip.style.left=Math.max(8,Math.min(a.left,document.documentElement.clientWidth-t.width-8))+"px";
+  tip.style.top=(a.bottom+8+t.height<innerHeight?a.bottom+8:a.top-t.height-8)+"px"},1200)}
+const withTip=e=>e.target.closest?e.target.closest("[data-dica]"):null;
+addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const el=withTip(e);
+  if(!el){if(tipOn){tipOn=null;hideTip()}}else if(el!==tipOn||tip.hidden)armTip(el)});
+addEventListener("focusin",e=>{const el=withTip(e);if(el&&el.matches(":focus-visible"))armTip(el)});
+["pointerdown","keydown","scroll","focusout"].forEach(n=>addEventListener(n,hideTip,{passive:true}));
+document.documentElement.addEventListener("pointerleave",hideTip);
+
+$("disc").textContent=PROVA.disciplina;$("sub").textContent=PROVA.subtitulo;
+render();
+addEventListener("load",()=>{typeset();if(RS.length)setTimeout(warm,800)});
+}
+</script>
+</body>
+</html>
